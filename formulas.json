@@ -1,0 +1,3026 @@
+{
+  "formulas": [
+    {
+      "id": "calor_sensivel",
+      "titulo": "Calor Sensível",
+      "categoria": "Termodinâmica",
+      "equacao": "Q = m \\cdot c \\cdot \\Delta T",
+      "resumo": "Calcula a energia para alterar a temperatura sem mudar o estado físico.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 1},
+        {"sigla": "c", "nome": "Calor específico", "unidade": "J/kg.K", "valor": 4186},
+        {"sigla": "deltaT", "nome": "Variação de temp", "unidade": "K", "valor": 10}
+      ],
+      "calculo": "(params) => params.m * params.c * params.deltaT",
+      "eixoX": "deltaT",
+      "labelY": "Calor (J)"
+    },
+    {
+      "id": "calor_latente",
+      "titulo": "Calor Latente",
+      "categoria": "Termodinâmica",
+      "equacao": "Q = m \\cdot L",
+      "resumo": "Calcula a energia para mudar o estado físico a temperatura constante.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 1},
+        {"sigla": "L", "nome": "Calor latente", "unidade": "J/kg", "valor": 334000}
+      ],
+      "calculo": "(params) => params.m * params.L",
+      "eixoX": "m",
+      "labelY": "Calor (J)"
+    },
+    {
+      "id": "capacidade_termica",
+      "titulo": "Capacidade Térmica",
+      "categoria": "Termodinâmica",
+      "equacao": "C = m \\cdot c",
+      "resumo": "Quantidade de calor necessária para elevar em 1 grau a temperatura do corpo.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 1},
+        {"sigla": "c", "nome": "Calor específico", "unidade": "J/kg.K", "valor": 4186}
+      ],
+      "calculo": "(params) => params.m * params.c",
+      "eixoX": "m",
+      "labelY": "Capacidade (J/K)"
+    },
+    {
+      "id": "clapeyron",
+      "titulo": "Equação de Clapeyron",
+      "categoria": "Termodinâmica",
+      "equacao": "P \\cdot V = n \\cdot R \\cdot T",
+      "resumo": "Relaciona as variáveis de estado de um gás ideal em equilíbrio.",
+      "elementos": [
+        {"sigla": "n", "nome": "Mols", "unidade": "mol", "valor": 1},
+        {"sigla": "R", "nome": "Constante", "unidade": "J/mol.K", "valor": 8.31},
+        {"sigla": "T", "nome": "Temp. absoluta", "unidade": "K", "valor": 300},
+        {"sigla": "V", "nome": "Volume", "unidade": "m³", "valor": 0.024}
+      ],
+      "calculo": "(params) => (params.n * params.R * params.T) / params.V",
+      "eixoX": "T",
+      "labelY": "Pressão (Pa)"
+    },
+    {
+      "id": "lei_geral_gases",
+      "titulo": "Lei Geral dos Gases",
+      "categoria": "Termodinâmica",
+      "equacao": "P_2 = \\frac{P_1 \\cdot V_1 \\cdot T_2}{T_1 \\cdot V_2}",
+      "resumo": "Usada para transformações onde a massa de gás é constante.",
+      "elementos": [
+        {"sigla": "P1", "nome": "Pressão inicial", "unidade": "Pa", "valor": 101325},
+        {"sigla": "V1", "nome": "Volume inicial", "unidade": "m³", "valor": 1},
+        {"sigla": "T1", "nome": "Temp inicial", "unidade": "K", "valor": 300},
+        {"sigla": "V2", "nome": "Volume final", "unidade": "m³", "valor": 1.2},
+        {"sigla": "T2", "nome": "Temp final", "unidade": "K", "valor": 350}
+      ],
+      "calculo": "(params) => (params.P1 * params.V1 * params.T2) / (params.T1 * params.V2)",
+      "eixoX": "T2",
+      "labelY": "Pressão Final (Pa)"
+    },
+    {
+      "id": "van_der_waals",
+      "titulo": "Equação de Van der Waals",
+      "categoria": "Termodinâmica",
+      "equacao": "P = \\frac{nRT}{V - nb} - a(\\frac{n}{V})^2",
+      "resumo": "Correção da lei dos gases ideais considerando volume molecular e atrações.",
+      "elementos": [
+        {"sigla": "n", "nome": "Mols", "unidade": "mol", "valor": 1},
+        {"sigla": "R", "nome": "Constante", "unidade": "J/mol.K", "valor": 8.31},
+        {"sigla": "T", "nome": "Temp", "unidade": "K", "valor": 300},
+        {"sigla": "V", "nome": "Volume", "unidade": "m³", "valor": 0.024},
+        {"sigla": "a", "nome": "Const. atração", "unidade": "Pa.m6/mol2", "valor": 0.36},
+        {"sigla": "b", "nome": "Co-volume", "unidade": "m3/mol", "valor": 0.00004}
+      ],
+      "calculo": "(params) => (params.n * params.R * params.T) / (params.V - params.n * params.b) - params.a * Math.pow(params.n / params.V, 2)",
+      "eixoX": "V",
+      "labelY": "Pressão Real (Pa)"
+    },
+    {
+      "id": "primeira_lei",
+      "titulo": "Primeira Lei da Termodinâmica",
+      "categoria": "Termodinâmica",
+      "equacao": "\\Delta U = Q - W",
+      "resumo": "A variação da energia interna é o balanço entre calor e trabalho.",
+      "elementos": [
+        {"sigla": "Q", "nome": "Calor trocado", "unidade": "J", "valor": 1000},
+        {"sigla": "W", "nome": "Trabalho realizado", "unidade": "J", "valor": 400}
+      ],
+      "calculo": "(params) => params.Q - params.W",
+      "eixoX": "Q",
+      "labelY": "Variação Energia (J)"
+    },
+    {
+      "id": "trabalho_isobarico",
+      "titulo": "Trabalho Isobárico",
+      "categoria": "Termodinâmica",
+      "equacao": "W = P \\cdot \\Delta V",
+      "resumo": "Trabalho de expansão ou compressão sob pressão constante.",
+      "elementos": [
+        {"sigla": "P", "nome": "Pressão", "unidade": "Pa", "valor": 101325},
+        {"sigla": "dV", "nome": "Variação volume", "unidade": "m³", "valor": 0.1}
+      ],
+      "calculo": "(params) => params.P * params.dV",
+      "eixoX": "dV",
+      "labelY": "Trabalho (J)"
+    },
+    {
+      "id": "trabalho_isotermico",
+      "titulo": "Trabalho Isotérmico",
+      "categoria": "Termodinâmica",
+      "equacao": "W = n \\cdot R \\cdot T \\cdot \\ln(V_2 / V_1)",
+      "resumo": "Trabalho realizado mantendo a temperatura constante.",
+      "elementos": [
+        {"sigla": "n", "nome": "Mols", "unidade": "mol", "valor": 1},
+        {"sigla": "R", "nome": "Constante", "unidade": "J/mol.K", "valor": 8.31},
+        {"sigla": "T", "nome": "Temp", "unidade": "K", "valor": 300},
+        {"sigla": "V1", "nome": "Vol Inicial", "unidade": "m³", "valor": 0.01},
+        {"sigla": "V2", "nome": "Vol Final", "unidade": "m³", "valor": 0.02}
+      ],
+      "calculo": "(params) => params.n * params.R * params.T * Math.log(params.V2 / params.V1)",
+      "eixoX": "V2",
+      "labelY": "Trabalho (J)"
+    },
+    {
+      "id": "energia_monoatomico",
+      "titulo": "Energia Interna (Monoatômico)",
+      "categoria": "Termodinâmica",
+      "equacao": "U = \\frac{3}{2} nRT",
+      "resumo": "Energia cinética de translação para gases monoatômicos.",
+      "elementos": [
+        {"sigla": "n", "nome": "Mols", "unidade": "mol", "valor": 1},
+        {"sigla": "R", "nome": "Constante", "unidade": "J/mol.K", "valor": 8.31},
+        {"sigla": "T", "nome": "Temp", "unidade": "K", "valor": 300}
+      ],
+      "calculo": "(params) => 1.5 * params.n * params.R * params.T",
+      "eixoX": "T",
+      "labelY": "Energia (J)"
+    },
+    {
+      "id": "energia_diatomico",
+      "titulo": "Energia Interna (Diatômico)",
+      "categoria": "Termodinâmica",
+      "equacao": "U = \\frac{5}{2} nRT",
+      "resumo": "Inclui graus de liberdade de rotação molecular.",
+      "elementos": [
+        {"sigla": "n", "nome": "Mols", "unidade": "mol", "valor": 1},
+        {"sigla": "R", "nome": "Constante", "unidade": "J/mol.K", "valor": 8.31},
+        {"sigla": "T", "nome": "Temp", "unidade": "K", "valor": 300}
+      ],
+      "calculo": "(params) => 2.5 * params.n * params.R * params.T",
+      "eixoX": "T",
+      "labelY": "Energia (J)"
+    },
+    {
+      "id": "relacao_mayer",
+      "titulo": "Relação de Mayer",
+      "categoria": "Termodinâmica",
+      "equacao": "C_p = C_v + R",
+      "resumo": "Relaciona os calores específicos molares de um gás ideal.",
+      "elementos": [
+        {"sigla": "Cv", "nome": "Calor molar Vol", "unidade": "J/mol.K", "valor": 12.47},
+        {"sigla": "R", "nome": "Constante", "unidade": "J/mol.K", "valor": 8.31}
+      ],
+      "calculo": "(params) => params.Cv + params.R",
+      "eixoX": "Cv",
+      "labelY": "Cp (J/mol.K)"
+    },
+    {
+      "id": "coeficiente_poisson",
+      "titulo": "Coeficiente de Poisson (Gama)",
+      "categoria": "Termodinâmica",
+      "equacao": "\\gamma = C_p / C_v",
+      "resumo": "Caracteriza o comportamento em processos adiabáticos.",
+      "elementos": [
+        {"sigla": "Cp", "nome": "Calor molar Pres", "unidade": "J/mol.K", "valor": 20.78},
+        {"sigla": "Cv", "nome": "Calor molar Vol", "unidade": "J/mol.K", "valor": 12.47}
+      ],
+      "calculo": "(params) => params.Cp / params.Cv",
+      "eixoX": "Cp",
+      "labelY": "Gama (Adimensional)"
+    },
+    {
+      "id": "adiabatica_pv",
+      "titulo": "Adiabática (P e V)",
+      "categoria": "Termodinâmica",
+      "equacao": "P_2 = P_1 \\cdot (V_1 / V_2)^\\gamma",
+      "resumo": "Relação em transformações sem troca de calor.",
+      "elementos": [
+        {"sigla": "P1", "nome": "Pressão inicial", "unidade": "Pa", "valor": 100000},
+        {"sigla": "V1", "nome": "Volume inicial", "unidade": "m³", "valor": 1},
+        {"sigla": "V2", "nome": "Volume final", "unidade": "m³", "valor": 2},
+        {"sigla": "gama", "nome": "Gama", "unidade": "", "valor": 1.4}
+      ],
+      "calculo": "(params) => params.P1 * Math.pow(params.V1 / params.V2, params.gama)",
+      "eixoX": "V2",
+      "labelY": "Pressão Final (Pa)"
+    },
+    {
+      "id": "adiabatica_tv",
+      "titulo": "Adiabática (T e V)",
+      "categoria": "Termodinâmica",
+      "equacao": "T_2 = T_1 \\cdot (V_1 / V_2)^{(\\gamma-1)}",
+      "resumo": "Variação de temperatura em compressões adiabáticas.",
+      "elementos": [
+        {"sigla": "T1", "nome": "Temp inicial", "unidade": "K", "valor": 300},
+        {"sigla": "V1", "nome": "Volume inicial", "unidade": "m³", "valor": 1},
+        {"sigla": "V2", "nome": "Volume final", "unidade": "m³", "valor": 0.5},
+        {"sigla": "gama", "nome": "Gama", "unidade": "", "valor": 1.4}
+      ],
+      "calculo": "(params) => params.T1 * Math.pow(params.V1 / params.V2, params.gama - 1)",
+      "eixoX": "V2",
+      "labelY": "Temp Final (K)"
+    },
+    {
+      "id": "rendimento_maquina",
+      "titulo": "Rendimento Máquina Térmica",
+      "categoria": "Termodinâmica",
+      "equacao": "\\eta = 1 - (Q_f / Q_q)",
+      "resumo": "Eficiência na conversão de calor em trabalho.",
+      "elementos": [
+        {"sigla": "Qf", "nome": "Calor fonte fria", "unidade": "J", "valor": 300},
+        {"sigla": "Qq", "nome": "Calor fonte quente", "unidade": "J", "valor": 500}
+      ],
+      "calculo": "(params) => 1 - (params.Qf / params.Qq)",
+      "eixoX": "Qf",
+      "labelY": "Rendimento"
+    },
+    {
+      "id": "eficiencia_carnot",
+      "titulo": "Eficiência de Carnot",
+      "categoria": "Termodinâmica",
+      "equacao": "\\eta_c = 1 - (T_f / T_q)",
+      "resumo": "Maior rendimento teórico possível entre duas temperaturas.",
+      "elementos": [
+        {"sigla": "Tf", "nome": "Temp fonte fria", "unidade": "K", "valor": 300},
+        {"sigla": "Tq", "nome": "Temp fonte quente", "unidade": "K", "valor": 600}
+      ],
+      "calculo": "(params) => 1 - (params.Tf / params.Tq)",
+      "eixoX": "Tq",
+      "labelY": "Eficiência Carnot"
+    },
+    {
+      "id": "cop_refrigerador",
+      "titulo": "COP (Refrigerador)",
+      "categoria": "Termodinâmica",
+      "equacao": "COP = Q_f / (Q_q - Q_f)",
+      "resumo": "Mede o desempenho na remoção de calor do ambiente frio.",
+      "elementos": [
+        {"sigla": "Qf", "nome": "Calor retirado", "unidade": "J", "valor": 1000},
+        {"sigla": "Qq", "nome": "Calor rejeitado", "unidade": "J", "valor": 1200}
+      ],
+      "calculo": "(params) => params.Qf / (params.Qq - params.Qf)",
+      "eixoX": "Qf",
+      "labelY": "COP"
+    },
+    {
+      "id": "cop_bomba",
+      "titulo": "COP (Bomba de Calor)",
+      "categoria": "Termodinâmica",
+      "equacao": "COP = Q_q / (Q_q - Q_f)",
+      "resumo": "Mede a eficiência no aquecimento de um ambiente.",
+      "elementos": [
+        {"sigla": "Qf", "nome": "Calor externo", "unidade": "J", "valor": 1000},
+        {"sigla": "Qq", "nome": "Calor entregue", "unidade": "J", "valor": 1300}
+      ],
+      "calculo": "(params) => params.Qq / (params.Qq - params.Qf)",
+      "eixoX": "Qq",
+      "labelY": "COP"
+    },
+    {
+      "id": "entropia_macro",
+      "titulo": "Entropia (Macroscópica)",
+      "categoria": "Termodinâmica",
+      "equacao": "\\Delta S = Q / T",
+      "resumo": "Variação da desordem para processos a temperatura constante.",
+      "elementos": [
+        {"sigla": "Q", "nome": "Calor reversível", "unidade": "J", "valor": 1000},
+        {"sigla": "T", "nome": "Temp constante", "unidade": "K", "valor": 300}
+      ],
+      "calculo": "(params) => params.Q / params.T",
+      "eixoX": "Q",
+      "labelY": "Delta S (J/K)"
+    },
+    {
+      "id": "entropia_boltzmann",
+      "titulo": "Entropia (Boltzmann)",
+      "categoria": "Termodinâmica",
+      "equacao": "S = k \\cdot \\ln(W)",
+      "resumo": "Relação entre entropia e o número de microestados.",
+      "elementos": [
+        {"sigla": "k", "nome": "Const Boltzmann", "unidade": "J/K", "valor": 1.38e-23},
+        {"sigla": "W", "nome": "Microestados", "unidade": "", "valor": 1e6}
+      ],
+      "calculo": "(params) => params.k * Math.log(params.W)",
+      "eixoX": "W",
+      "labelY": "S (J/K)"
+    },
+    {
+      "id": "lei_fourier",
+      "titulo": "Lei de Fourier (Condução)",
+      "categoria": "Termodinâmica",
+      "equacao": "\\Phi = (k \\cdot A \\cdot \\Delta T) / L",
+      "resumo": "Taxa de transferência de calor por condução em sólidos.",
+      "elementos": [
+        {"sigla": "k", "nome": "Condutividade", "unidade": "W/m.K", "valor": 0.8},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 10},
+        {"sigla": "dT", "nome": "Dif. temperatura", "unidade": "K", "valor": 20},
+        {"sigla": "L", "nome": "Espessura", "unidade": "m", "valor": 0.2}
+      ],
+      "calculo": "(params) => (params.k * params.A * params.dT) / params.L",
+      "eixoX": "dT",
+      "labelY": "Fluxo (W)"
+    },
+    {
+      "id": "stefan_boltzmann",
+      "titulo": "Lei de Stefan-Boltzmann",
+      "categoria": "Termodinâmica",
+      "equacao": "P = e \\cdot \\sigma \\cdot A \\cdot T^4",
+      "resumo": "Taxa de emissão de energia por radiação térmica.",
+      "elementos": [
+        {"sigla": "e", "nome": "Emissividade", "unidade": "", "valor": 0.9},
+        {"sigla": "sig", "nome": "Sigma", "unidade": "W/m2K4", "valor": 5.67e-8},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 1},
+        {"sigla": "T", "nome": "Temp absoluta", "unidade": "K", "valor": 1000}
+      ],
+      "calculo": "(params) => params.e * params.sig * params.A * Math.pow(params.T, 4)",
+      "eixoX": "T",
+      "labelY": "Potência (W)"
+    },
+    {
+      "id": "entalpia",
+      "titulo": "Entalpia",
+      "categoria": "Termodinâmica",
+      "equacao": "H = U + P \\cdot V",
+      "resumo": "Conteúdo total de calor de um sistema termodinâmico.",
+      "elementos": [
+        {"sigla": "U", "nome": "Energia Interna", "unidade": "J", "valor": 5000},
+        {"sigla": "P", "nome": "Pressão", "unidade": "Pa", "valor": 101325},
+        {"sigla": "V", "nome": "Volume", "unidade": "m³", "valor": 0.024}
+      ],
+      "calculo": "(params) => params.U + params.P * params.V",
+      "eixoX": "V",
+      "labelY": "H (J)"
+    },
+    {
+      "id": "gibbs",
+      "titulo": "Energia Livre de Gibbs",
+      "categoria": "Termodinâmica",
+      "equacao": "G = H - T \\cdot S",
+      "resumo": "Determina a espontaneidade de um processo a P e T constantes.",
+      "elementos": [
+        {"sigla": "H", "nome": "Entalpia", "unidade": "J", "valor": 10000},
+        {"sigla": "T", "nome": "Temp", "unidade": "K", "valor": 300},
+        {"sigla": "S", "nome": "Entropia", "unidade": "J/K", "valor": 20}
+      ],
+      "calculo": "(params) => params.H - params.T * params.S",
+      "eixoX": "T",
+      "labelY": "G (J)"
+    },
+    {
+      "id": "helmholtz",
+      "titulo": "Energia de Helmholtz",
+      "categoria": "Termodinâmica",
+      "equacao": "F = U - T \\cdot S",
+      "resumo": "Trabalho útil obtido a temperatura e volume constantes.",
+      "elementos": [
+        {"sigla": "U", "nome": "Energia Interna", "unidade": "J", "valor": 5000},
+        {"sigla": "T", "nome": "Temp", "unidade": "K", "valor": 300},
+        {"sigla": "S", "nome": "Entropia", "unidade": "J/K", "valor": 15}
+      ],
+      "calculo": "(params) => params.U - params.T * params.S",
+      "eixoX": "T",
+      "labelY": "F (J)"
+    },
+    {
+      "id": "relacao_fundamental",
+      "titulo": "Relação Fundamental",
+      "categoria": "Termodinâmica",
+      "equacao": "dU = TdS - PdV",
+      "resumo": "Combinação da 1ª e 2ª leis para processos reversíveis.",
+      "elementos": [
+        {"sigla": "T", "nome": "Temperatura", "unidade": "K", "valor": 300},
+        {"sigla": "dS", "nome": "Dif. Entropia", "unidade": "J/K", "valor": 2},
+        {"sigla": "P", "nome": "Pressão", "unidade": "Pa", "valor": 101325},
+        {"sigla": "dV", "nome": "Dif. Volume", "unidade": "m³", "valor": 0.001}
+      ],
+      "calculo": "(params) => params.T * params.dS - params.P * params.dV",
+      "eixoX": "dS",
+      "labelY": "dU (J)"
+    },
+    {
+      "id": "lei_fourier",
+      "titulo": "Lei de Fourier (Condução)",
+      "categoria": "Transferência de Calor",
+      "equacao": "q_x = -k \\cdot A \\cdot \\frac{dT}{dx}",
+      "resumo": "Descreve a taxa de transferência de calor por condução em uma direção. O sinal negativo indica que o calor flui da maior para a menor temperatura[cite: 176, 177, 178].",
+      "elementos": [
+        {"sigla": "k", "nome": "Condutividade", "unidade": "W/m.K", "valor": 0.8},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 10},
+        {"sigla": "dTdx", "nome": "Gradiente Temp.", "unidade": "K/m", "valor": -20}
+      ],
+      "calculo": "(params) => -params.k * params.A * params.dTdx",
+      "eixoX": "dTdx",
+      "labelY": "Taxa de Calor (W)"
+    },
+    {
+      "id": "resistencia_conducao_parede",
+      "titulo": "Resistência Térmica (Parede Plana)",
+      "categoria": "Transferência de Calor",
+      "equacao": "R_{cond} = \\frac{L}{k \\cdot A}",
+      "resumo": "Analogia elétrica para condução de calor. Útil para calcular o fluxo térmico em paredes compostas[cite: 179, 180, 181].",
+      "elementos": [
+        {"sigla": "L", "nome": "Espessura", "unidade": "m", "valor": 0.2},
+        {"sigla": "k", "nome": "Condutividade", "unidade": "W/m.K", "valor": 0.8},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 1}
+      ],
+      "calculo": "(params) => params.L / (params.k * params.A)",
+      "eixoX": "L",
+      "labelY": "Resistência (K/W)"
+    },
+    {
+      "id": "resistencia_conducao_cilindro",
+      "titulo": "Resistência Térmica (Cilindro)",
+      "categoria": "Transferência de Calor",
+      "equacao": "R_{cil} = \\frac{\\ln(r_2 / r_1)}{2 \\pi k L}",
+      "resumo": "Calcula a resistência térmica através da parede de um tubo cilíndrico, fundamental para isolamentos térmicos[cite: 182, 183].",
+      "elementos": [
+        {"sigla": "r1", "nome": "Raio Interno", "unidade": "m", "valor": 0.05},
+        {"sigla": "r2", "nome": "Raio Externo", "unidade": "m", "valor": 0.1},
+        {"sigla": "k", "nome": "Condutividade", "unidade": "W/m.K", "valor": 0.5},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 1}
+      ],
+      "calculo": "(params) => Math.log(params.r2 / params.r1) / (2 * Math.PI * params.k * params.L)",
+      "eixoX": "r2",
+      "labelY": "Resistência (K/W)"
+    },
+    {
+      "id": "difusividade_termica",
+      "titulo": "Difusividade Térmica",
+      "categoria": "Transferência de Calor",
+      "equacao": "\\alpha = \\frac{k}{\\rho \\cdot c_p}",
+      "resumo": "Mede a rapidez com que o calor se propaga através de um material[cite: 184, 185, 186].",
+      "elementos": [
+        {"sigla": "k", "nome": "Condutividade", "unidade": "W/m.K", "valor": 50},
+        {"sigla": "rho", "nome": "Massa Específica", "unidade": "kg/m³", "valor": 7800},
+        {"sigla": "cp", "nome": "Calor Específico", "unidade": "J/kg.K", "valor": 450}
+      ],
+      "calculo": "(params) => params.k / (params.rho * params.cp)",
+      "eixoX": "k",
+      "labelY": "Difusividade (m²/s)"
+    },
+    {
+      "id": "resfriamento_newton",
+      "titulo": "Lei do Resfriamento de Newton",
+      "categoria": "Transferência de Calor",
+      "equacao": "q = h \\cdot A \\cdot (T_s - T_\\infty)",
+      "resumo": "Equação fundamental da convecção[cite: 189, 190].",
+      "elementos": [
+        {"sigla": "h", "nome": "Coef. Convectivo", "unidade": "W/m².K", "valor": 25},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 1},
+        {"sigla": "Ts", "nome": "Temp. Superfície", "unidade": "K", "valor": 350},
+        {"sigla": "Tinf", "nome": "Temp. Fluido", "unidade": "K", "valor": 300}
+      ],
+      "calculo": "(params) => params.h * params.A * (params.Ts - params.Tinf)",
+      "eixoX": "Ts",
+      "labelY": "Taxa de Calor (W)"
+    },
+    {
+      "id": "resistencia_conveccao",
+      "titulo": "Resistência Térmica (Convecção)",
+      "categoria": "Transferência de Calor",
+      "equacao": "R_{conv} = \\frac{1}{h \\cdot A}",
+      "resumo": "Modelagem da resistência imposta pela camada limite do fluido sobre uma superfície sólida[cite: 191, 192].",
+      "elementos": [
+        {"sigla": "h", "nome": "Coef. Convectivo", "unidade": "W/m².K", "valor": 25},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 1}
+      ],
+      "calculo": "(params) => 1 / (params.h * params.A)",
+      "eixoX": "h",
+      "labelY": "Resistência (K/W)"
+    },
+    {
+      "id": "numero_reynolds",
+      "titulo": "Número de Reynolds",
+      "categoria": "Transferência de Calor",
+      "equacao": "Re = \\frac{\\rho \\cdot V \\cdot L}{\\mu}",
+      "resumo": "Razão entre forças de inércia e viscosas. Define se o escoamento é laminar ou turbulento[cite: 193, 194, 195].",
+      "elementos": [
+        {"sigla": "rho", "nome": "Densidade", "unidade": "kg/m³", "valor": 1.2},
+        {"sigla": "V", "nome": "Velocidade", "unidade": "m/s", "valor": 10},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 0.5},
+        {"sigla": "mu", "nome": "Viscosidade", "unidade": "Pa.s", "valor": 0.000018}
+      ],
+      "calculo": "(params) => (params.rho * params.V * params.L) / params.mu",
+      "eixoX": "V",
+      "labelY": "Re (Adimensional)"
+    },
+    {
+      "id": "numero_prandtl",
+      "titulo": "Número de Prandtl",
+      "categoria": "Transferência de Calor",
+      "equacao": "Pr = \\frac{\\nu}{\\alpha}",
+      "resumo": "Razão entre a difusão de quantidade de movimento e a difusão térmica[cite: 196, 197, 198].",
+      "elementos": [
+        {"sigla": "nu", "nome": "Visc. Cinemática", "unidade": "m²/s", "valor": 0.000015},
+        {"sigla": "alpha", "nome": "Difus. Térmica", "unidade": "m²/s", "valor": 0.000021}
+      ],
+      "calculo": "(params) => params.nu / params.alpha",
+      "eixoX": "nu",
+      "labelY": "Pr (Adimensional)"
+    },
+    {
+      "id": "numero_nusselt",
+      "titulo": "Número de Nusselt",
+      "categoria": "Transferência de Calor",
+      "equacao": "Nu = \\frac{h \\cdot L}{k}",
+      "resumo": "Representa o gradiente de temperatura adimensional na superfície[cite: 199, 200, 201].",
+      "elementos": [
+        {"sigla": "h", "nome": "Coef. Convectivo", "unidade": "W/m².K", "valor": 25},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 0.5},
+        {"sigla": "k", "nome": "Condutividade", "unidade": "W/m.K", "valor": 0.026}
+      ],
+      "calculo": "(params) => (params.h * params.L) / params.k",
+      "eixoX": "h",
+      "labelY": "Nu (Adimensional)"
+    },
+    {
+      "id": "numero_grashof",
+      "titulo": "Número de Grashof",
+      "categoria": "Transferência de Calor",
+      "equacao": "Gr = \\frac{g \\beta (T_s - T_\\infty) L^3}{\\nu^2}",
+      "resumo": "Razão entre forças de empuxo e forças viscosas em convecção natural[cite: 202, 203, 204].",
+      "elementos": [
+        {"sigla": "g", "nome": "Gravidade", "unidade": "m/s²", "valor": 9.81},
+        {"sigla": "beta", "nome": "Expansão Vol.", "unidade": "1/K", "valor": 0.0034},
+        {"sigla": "Ts", "nome": "Temp. Superfície", "unidade": "K", "valor": 350},
+        {"sigla": "Tinf", "nome": "Temp. Fluido", "unidade": "K", "valor": 300},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 0.1},
+        {"sigla": "nu", "nome": "Visc. Cinemática", "unidade": "m²/s", "valor": 0.000015}
+      ],
+      "calculo": "(params) => (params.g * params.beta * (params.Ts - params.Tinf) * Math.pow(params.L, 3)) / Math.pow(params.nu, 2)",
+      "eixoX": "Ts",
+      "labelY": "Gr (Adimensional)"
+    },
+    {
+      "id": "stefan_boltzmann_corpo_negro",
+      "titulo": "Lei de Stefan-Boltzmann (Corpo Negro)",
+      "categoria": "Transferência de Calor",
+      "equacao": "E_b = \\sigma \\cdot T^4",
+      "resumo": "Radiação térmica máxima possível de uma superfície perfeita[cite: 207, 208].",
+      "elementos": [
+        {"sigla": "sigma", "nome": "Constante S-B", "unidade": "W/m².K⁴", "valor": 5.67e-8},
+        {"sigla": "T", "nome": "Temp. Absoluta", "unidade": "K", "valor": 1000}
+      ],
+      "calculo": "(params) => params.sigma * Math.pow(params.T, 4)",
+      "eixoX": "T",
+      "labelY": "Poder Emissivo (W/m²)"
+    },
+    {
+      "id": "emissao_corpo_cinza",
+      "titulo": "Emissão de Superfície Real",
+      "categoria": "Transferência de Calor",
+      "equacao": "E = \\epsilon \\cdot \\sigma \\cdot T^4",
+      "resumo": "Corrige o poder emissivo considerando a emissividade do material[cite: 209, 210, 211].",
+      "elementos": [
+        {"sigla": "eps", "nome": "Emissividade", "unidade": "", "valor": 0.8},
+        {"sigla": "sigma", "nome": "Constante S-B", "unidade": "W/m².K⁴", "valor": 5.67e-8},
+        {"sigla": "T", "nome": "Temperatura", "unidade": "K", "valor": 1000}
+      ],
+      "calculo": "(params) => params.eps * params.sigma * Math.pow(params.T, 4)",
+      "eixoX": "T",
+      "labelY": "Poder Emissivo (W/m²)"
+    },
+    {
+      "id": "lei_wien",
+      "titulo": "Lei do Deslocamento de Wien",
+      "categoria": "Transferência de Calor",
+      "equacao": "\\lambda_{max} = \\frac{2898}{T}",
+      "resumo": "Comprimento de onda onde a emissão de energia é máxima[cite: 212, 213].",
+      "elementos": [
+        {"sigla": "T", "nome": "Temp. Absoluta", "unidade": "K", "valor": 1000}
+      ],
+      "calculo": "(params) => 2898 / params.T",
+      "eixoX": "T",
+      "labelY": "λ_max (μm)"
+    },
+    {
+      "id": "troca_radiacao_ambiente",
+      "titulo": "Radiação com o Ambiente",
+      "categoria": "Transferência de Calor",
+      "equacao": "q_{rad} = \\epsilon \\sigma A (T_s^4 - T_{viz}^4)",
+      "resumo": "Balanço líquido de energia térmica trocada por radiação[cite: 214, 215].",
+      "elementos": [
+        {"sigla": "eps", "nome": "Emissividade", "unidade": "", "valor": 0.8},
+        {"sigla": "sigma", "nome": "Constante S-B", "unidade": "W/m².K⁴", "valor": 5.67e-8},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 1},
+        {"sigla": "Ts", "nome": "Temp. Superfície", "unidade": "K", "valor": 350},
+        {"sigla": "Tviz", "nome": "Temp. Vizinhança", "unidade": "K", "valor": 298}
+      ],
+      "calculo": "(params) => params.eps * params.sigma * params.A * (Math.pow(params.Ts, 4) - Math.pow(params.Tviz, 4))",
+      "eixoX": "Ts",
+      "labelY": "Troca de Calor (W)"
+    },
+    {
+      "id": "coeficiente_global_u",
+      "titulo": "Coeficiente Global de Transf. Calor",
+      "categoria": "Transferência de Calor",
+      "equacao": "U = [\\frac{1}{h_i} + R_{parede} + \\frac{1}{h_e}]^{-1}",
+      "resumo": "Soma de todas as resistências térmicas num único coeficiente representativo[cite: 218, 219].",
+      "elementos": [
+        {"sigla": "hi", "nome": "Coef. Interno", "unidade": "W/m².K", "valor": 100},
+        {"sigla": "Rp", "nome": "Res. Parede", "unidade": "m².K/W", "valor": 0.05},
+        {"sigla": "he", "nome": "Coef. Externo", "unidade": "W/m².K", "valor": 50}
+      ],
+      "calculo": "(params) => 1 / (1/params.hi + params.Rp + 1/params.he)",
+      "eixoX": "hi",
+      "labelY": "U (W/m².K)"
+    },
+    {
+      "id": "equacao_projeto_trocador",
+      "titulo": "Equação de Projeto (Trocador)",
+      "categoria": "Transferência de Calor",
+      "equacao": "q = U \\cdot A \\cdot \\Delta T_{ml}",
+      "resumo": "Fórmula principal para dimensionar trocadores de calor[cite: 220, 221].",
+      "elementos": [
+        {"sigla": "U", "nome": "Coef. Global", "unidade": "W/m².K", "valor": 200},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 5},
+        {"sigla": "DTml", "nome": "ΔTml", "unidade": "K", "valor": 40}
+      ],
+      "calculo": "(params) => params.U * params.A * params.DTml",
+      "eixoX": "A",
+      "labelY": "Taxa de Calor (W)"
+    },
+    {
+      "id": "diferenca_temp_log",
+      "titulo": "Diferença de Temp. Logarítmica (DTML)",
+      "categoria": "Transferência de Calor",
+      "equacao": "\\Delta T_{ml} = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1 / \\Delta T_2)}",
+      "resumo": "Substitui a diferença de temperatura simples em perfis exponenciais[cite: 222, 223].",
+      "elementos": [
+        {"sigla": "DT1", "nome": "ΔT na ponta 1", "unidade": "K", "valor": 50},
+        {"sigla": "DT2", "nome": "ΔT na ponta 2", "unidade": "K", "valor": 20}
+      ],
+      "calculo": "(params) => (params.DT1 - params.DT2) / Math.log(params.DT1 / params.DT2)",
+      "eixoX": "DT1",
+      "labelY": "ΔTml (K)"
+    },
+    {
+      "id": "lei_fick",
+      "titulo": "Primeira Lei de Fick (Difusão)",
+      "categoria": "Transferência de Massa",
+      "equacao": "J_A = -D_{AB} \\cdot \\frac{dC_A}{dx}",
+      "resumo": "Descreve a difusão molecular de uma substância de alta para baixa concentração[cite: 226, 227, 228].",
+      "elementos": [
+        {"sigla": "Dab", "nome": "Coef. Difusão", "unidade": "m²/s", "valor": 2e-5},
+        {"sigla": "dCdx", "nome": "Gradiente Conc.", "unidade": "mol/m⁴", "valor": -10}
+      ],
+      "calculo": "(params) => -params.Dab * params.dCdx",
+      "eixoX": "dCdx",
+      "labelY": "Fluxo Difusivo (mol/m².s)"
+    },
+    {
+      "id": "conveccao_massa",
+      "titulo": "Convecção de Massa",
+      "categoria": "Transferência de Massa",
+      "equacao": "N_A = h_m (C_{A,s} - C_{A,\\infty})",
+      "resumo": "Transf. de espécie química devido ao movimento global de um fluido[cite: 229, 230, 231].",
+      "elementos": [
+        {"sigla": "hm", "nome": "Coef. Massa", "unidade": "m/s", "valor": 0.005},
+        {"sigla": "Cas", "nome": "Conc. Superfície", "unidade": "mol/m³", "valor": 10},
+        {"sigla": "Cinf", "nome": "Conc. Livre", "unidade": "mol/m³", "valor": 2}
+      ],
+      "calculo": "(params) => params.hm * (params.Cas - params.Cinf)",
+      "eixoX": "Cas",
+      "labelY": "Fluxo Molar (mol/m².s)"
+    },
+    {
+      "id": "numero_schmidt",
+      "titulo": "Número de Schmidt",
+      "categoria": "Transferência de Massa",
+      "equacao": "Sc = \\frac{\\nu}{D_{AB}}",
+      "resumo": "Razão entre a difusão de quantidade de movimento e a mássica[cite: 232, 233].",
+      "elementos": [
+        {"sigla": "nu", "nome": "Visc. Cinemática", "unidade": "m²/s", "valor": 0.000015},
+        {"sigla": "Dab", "nome": "Difusividade", "unidade": "m²/s", "valor": 0.00002}
+      ],
+      "calculo": "(params) => params.nu / params.Dab",
+      "eixoX": "nu",
+      "labelY": "Sc (Adimensional)"
+    },
+    {
+      "id": "numero_sherwood",
+      "titulo": "Número de Sherwood",
+      "categoria": "Transferência de Massa",
+      "equacao": "Sh = \\frac{h_m \\cdot L}{D_{AB}}",
+      "resumo": "Representa o gradiente de concentração adimensional na superfície[cite: 234, 235].",
+      "elementos": [
+        {"sigla": "hm", "nome": "Coef. Massa", "unidade": "m/s", "valor": 0.005},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 0.5},
+        {"sigla": "Dab", "nome": "Difusividade", "unidade": "m²/s", "valor": 2e-5}
+      ],
+      "calculo": "(params) => (params.hm * params.L) / params.Dab",
+      "eixoX": "hm",
+      "labelY": "Sh (Adimensional)"
+    },
+    {
+      "id": "kutzbach_2d",
+      "titulo": "Critério de Kutzbach (Mobilidade 2D)",
+      "categoria": "Mecanismos",
+      "equacao": "M = 3(n - 1) - 2j_1 - j_2",
+      "resumo": "Calcula os Graus de Liberdade (GDL) necessários para definir a configuração de um mecanismo no plano.",
+      "elementos": [
+        {"sigla": "n", "nome": "Número de Elos", "unidade": "", "valor": 4},
+        {"sigla": "j1", "nome": "Juntas 1 GDL (Pinos)", "unidade": "", "valor": 4},
+        {"sigla": "j2", "nome": "Juntas 2 GDL (Cames)", "unidade": "", "valor": 0}
+      ],
+      "calculo": "(params) => 3 * (params.n - 1) - 2 * params.j1 - params.j2",
+      "eixoX": "n",
+      "labelY": "Mobilidade (M)"
+    },
+    {
+      "id": "lei_grashof",
+      "titulo": "Lei de Grashof (Quadrilátero)",
+      "categoria": "Mecanismos",
+      "equacao": "S + L \\leq P + Q",
+      "resumo": "Determina se pelo menos um dos elos de um mecanismo de quatro barras pode realizar uma rotação completa.",
+      "elementos": [
+        {"sigla": "s", "nome": "Elo mais curto", "unidade": "mm", "valor": 50},
+        {"sigla": "l", "nome": "Elo mais longo", "unidade": "mm", "valor": 120},
+        {"sigla": "p", "nome": "Elo intermediário P", "unidade": "mm", "valor": 80},
+        {"sigla": "q", "nome": "Elo intermediário Q", "unidade": "mm", "valor": 100}
+      ],
+      "calculo": "(params) => (params.s + params.l) - (params.p + params.q)",
+      "eixoX": "s",
+      "labelY": "Diferença (Negativo = Grashof)"
+    },
+    {
+      "id": "velocidade_angular_relativa",
+      "titulo": "Velocidade em Elo Rígido",
+      "categoria": "Mecanismos",
+      "equacao": "V_B = V_A + \\omega \\cdot r_{BA}",
+      "resumo": "Calcula a velocidade de um ponto B em relação a um ponto A em um elo em rotação.",
+      "elementos": [
+        {"sigla": "va", "nome": "Velocidade em A", "unidade": "m/s", "valor": 2},
+        {"sigla": "w", "nome": "Veloc. Angular", "unidade": "rad/s", "valor": 5},
+        {"sigla": "rba", "nome": "Distância BA", "unidade": "m", "valor": 0.5}
+      ],
+      "calculo": "(params) => params.va + (params.w * params.rba)",
+      "eixoX": "w",
+      "labelY": "Velocidade em B (m/s)"
+    },
+    {
+      "id": "aceleracao_coriolis",
+      "titulo": "Aceleração de Coriolis",
+      "categoria": "Mecanismos",
+      "equacao": "a_c = 2 \\cdot \\omega \\cdot v_{rel}",
+      "resumo": "Componente que surge quando uma partícula se move em um referencial que está rotacionando.",
+      "elementos": [
+        {"sigla": "w", "nome": "Veloc. Angular", "unidade": "rad/s", "valor": 10},
+        {"sigla": "vrel", "nome": "Veloc. Relativa", "unidade": "m/s", "valor": 2}
+      ],
+      "calculo": "(params) => 2 * params.w * params.vrel",
+      "eixoX": "w",
+      "labelY": "Acel. Coriolis (m/s²)"
+    },
+    {
+      "id": "modulo_engrenagem",
+      "titulo": "Módulo da Engrenagem",
+      "categoria": "Mecanismos",
+      "equacao": "m = D / N",
+      "resumo": "Define o tamanho do dente. Fundamental para o engrenamento entre duas engrenagens.",
+      "elementos": [
+        {"sigla": "D", "nome": "Diâmetro Primitivo", "unidade": "mm", "valor": 100},
+        {"sigla": "N", "nome": "Número de Dentes", "unidade": "", "valor": 25}
+      ],
+      "calculo": "(params) => params.D / params.N",
+      "eixoX": "D",
+      "labelY": "Módulo (m)"
+    },
+    {
+      "id": "relacao_transmissao",
+      "titulo": "Relação de Transmissão (i)",
+      "categoria": "Mecanismos",
+      "equacao": "i = N_{sai} / N_{ent}",
+      "resumo": "Relaciona as velocidades e o número de dentes entre a entrada e a saída.",
+      "elementos": [
+        {"sigla": "nent", "nome": "Dentes Entrada", "unidade": "", "valor": 12},
+        {"sigla": "nsai", "nome": "Dentes Saída", "unidade": "", "valor": 36}
+      ],
+      "calculo": "(params) => params.nsai / params.nent",
+      "eixoX": "nsai",
+      "labelY": "Relação i"
+    },
+    {
+      "id": "energia_volante",
+      "titulo": "Energia no Volante",
+      "categoria": "Mecanismos",
+      "equacao": "\\Delta E = \\frac{1}{2} I (\\omega_{max}^2 - \\omega_{min}^2)",
+      "resumo": "Calcula a flutuação de energia cinética armazenada em um volante.",
+      "elementos": [
+        {"sigla": "I", "nome": "Momento de Inércia", "unidade": "kg.m²", "valor": 2.5},
+        {"sigla": "wmax", "nome": "Veloc. Máxima", "unidade": "rad/s", "valor": 150},
+        {"sigla": "wmin", "nome": "Veloc. Mínima", "unidade": "rad/s", "valor": 140}
+      ],
+      "calculo": "(params) => 0.5 * params.I * (Math.pow(params.wmax, 2) - Math.pow(params.wmin, 2))",
+      "eixoX": "wmax",
+      "labelY": "Energia (J)"
+    },
+    {
+      "id": "correias_tensao",
+      "titulo": "Relação de Tensão (Correias)",
+      "categoria": "Mecanismos",
+      "equacao": "T_1 / T_2 = e^{(\\mu \\theta)}",
+      "resumo": "Capacidade de transmissão de torque por atrito entre a correia e a polia.",
+      "elementos": [
+        {"sigla": "t2", "nome": "Tensão Frouxa", "unidade": "N", "valor": 100},
+        {"sigla": "mu", "nome": "Coef. de Atrito", "unidade": "", "valor": 0.3},
+        {"sigla": "theta", "nome": "Ângulo Contato", "unidade": "rad", "valor": 3.14}
+      ],
+      "calculo": "(params) => params.t2 * Math.exp(params.mu * params.theta)",
+      "eixoX": "mu",
+      "labelY": "Tensão Tensa T1 (N)"
+    },
+    {
+      "id": "tensao_normal",
+      "titulo": "Tensão Normal Média",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\sigma = \\frac{F}{A}",
+      "resumo": "Distribuição de força interna por unidade de área agindo perpendicularmente à seção.",
+      "elementos": [
+        {"sigla": "F", "nome": "Força Normal", "unidade": "N", "valor": 1000},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 0.001}
+      ],
+      "calculo": "(params) => params.F / params.A",
+      "eixoX": "A",
+      "labelY": "Tensão (Pa)"
+    },
+    {
+      "id": "tensao_cisalhamento",
+      "titulo": "Tensão de Cisalhamento Média",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\tau = \\frac{V}{A}",
+      "resumo": "Tensão que age no plano da seção transversal, tendendo a fazer as partes escorregarem.",
+      "elementos": [
+        {"sigla": "V", "nome": "Força Cortante", "unidade": "N", "valor": 500},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 0.001}
+      ],
+      "calculo": "(params) => params.V / params.A",
+      "eixoX": "V",
+      "labelY": "Tensão τ (Pa)"
+    },
+    {
+      "id": "deformacao_normal",
+      "titulo": "Deformação Específica Normal",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\epsilon = \\frac{\\Delta L}{L_0}",
+      "resumo": "Razão entre a alteração no comprimento e o comprimento original.",
+      "elementos": [
+        {"sigla": "dL", "nome": "Variação L", "unidade": "m", "valor": 0.002},
+        {"sigla": "L0", "nome": "Comprimento Inicial", "unidade": "m", "valor": 1.0}
+      ],
+      "calculo": "(params) => params.dL / params.L0",
+      "eixoX": "dL",
+      "labelY": "Deformação ε"
+    },
+    {
+      "id": "lei_hooke",
+      "titulo": "Lei de Hooke",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\sigma = E \\cdot \\epsilon",
+      "resumo": "Relaciona tensão e deformação linearmente para materiais elásticos.",
+      "elementos": [
+        {"sigla": "E", "nome": "Módulo de Young", "unidade": "Pa", "valor": 210000000000},
+        {"sigla": "eps", "nome": "Deformação", "unidade": "m/m", "valor": 0.001}
+      ],
+      "calculo": "(params) => params.E * params.eps",
+      "eixoX": "eps",
+      "labelY": "Tensão (Pa)"
+    },
+    {
+      "id": "deslocamento_axial",
+      "titulo": "Deslocamento Axial",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\delta = \\frac{F \\cdot L}{A \\cdot E}",
+      "resumo": "Calcula o alongamento ou encurtamento total de uma barra sob carga axial.",
+      "elementos": [
+        {"sigla": "F", "nome": "Carga", "unidade": "N", "valor": 5000},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 2},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 0.0005},
+        {"sigla": "E", "nome": "Módulo de Young", "unidade": "Pa", "valor": 200000000000}
+      ],
+      "calculo": "(params) => (params.F * params.L) / (params.A * params.E)",
+      "eixoX": "F",
+      "labelY": "Deslocamento (m)"
+    },
+    {
+      "id": "tensao_termica",
+      "titulo": "Tensão Térmica",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\sigma_{ter} = E \\cdot \\alpha \\cdot \\Delta T",
+      "resumo": "Tensão que surge quando o material é impedido de expandir/contrair livremente.",
+      "elementos": [
+        {"sigla": "E", "nome": "Módulo de Young", "unidade": "Pa", "valor": 200000000000},
+        {"sigla": "alpha", "nome": "Coef. Expansão", "unidade": "1/°C", "valor": 0.000012},
+        {"sigla": "dT", "nome": "Variação Temp.", "unidade": "°C", "valor": 50}
+      ],
+      "calculo": "(params) => params.E * params.alpha * params.dT",
+      "eixoX": "dT",
+      "labelY": "Tensão (Pa)"
+    },
+    {
+      "id": "tensao_torcao",
+      "titulo": "Tensão de Torção (Máxima)",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\tau_{max} = \\frac{T \\cdot c}{J}",
+      "resumo": "Tensão de cisalhamento máxima na periferia de um eixo circular sob torque.",
+      "elementos": [
+        {"sigla": "T", "nome": "Torque", "unidade": "N.m", "valor": 100},
+        {"sigla": "c", "nome": "Raio Externo", "unidade": "m", "valor": 0.02},
+        {"sigla": "J", "nome": "Inércia Polar", "unidade": "m⁴", "valor": 0.00000025}
+      ],
+      "calculo": "(params) => (params.T * params.c) / params.J",
+      "eixoX": "T",
+      "labelY": "Tensão τ (Pa)"
+    },
+    {
+      "id": "angulo_torcao",
+      "titulo": "Ângulo de Torção",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\theta = \\frac{T \\cdot L}{J \\cdot G}",
+      "resumo": "Mede a deformação angular de um eixo sujeito a torque.",
+      "elementos": [
+        {"sigla": "T", "nome": "Torque", "unidade": "N.m", "valor": 100},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 1.5},
+        {"sigla": "J", "nome": "Inércia Polar", "unidade": "m⁴", "valor": 0.00000025},
+        {"sigla": "G", "nome": "Módulo de Rigidez", "unidade": "Pa", "valor": 80000000000}
+      ],
+      "calculo": "(params) => (params.T * params.L) / (params.J * params.G)",
+      "eixoX": "L",
+      "labelY": "Ângulo (rad)"
+    },
+    {
+      "id": "tensao_flexao",
+      "titulo": "Tensão Normal de Flexão",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\sigma = \\frac{M \\cdot y}{I}",
+      "resumo": "Tensões que surgem na viga devido ao momento fletor. Zero na linha neutra.",
+      "elementos": [
+        {"sigla": "M", "nome": "Momento Fletor", "unidade": "N.m", "valor": 500},
+        {"sigla": "y", "nome": "Dist. Linha Neutra", "unidade": "m", "valor": 0.05},
+        {"sigla": "I", "nome": "Momento Inércia", "unidade": "m⁴", "valor": 0.000002}
+      ],
+      "calculo": "(params) => (params.M * params.y) / params.I",
+      "eixoX": "M",
+      "labelY": "Tensão σ (Pa)"
+    },
+    {
+      "id": "inercia_retangulo",
+      "titulo": "Inércia (Retângulo)",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "I = \\frac{b \\cdot h^3}{12}",
+      "resumo": "Resistência geométrica da seção transversal retangular.",
+      "elementos": [
+        {"sigla": "b", "nome": "Base", "unidade": "m", "valor": 0.05},
+        {"sigla": "h", "nome": "Altura", "unidade": "m", "valor": 0.1}
+      ],
+      "calculo": "(params) => (params.b * Math.pow(params.h, 3)) / 12",
+      "eixoX": "h",
+      "labelY": "Inércia I (m⁴)"
+    },
+    {
+      "id": "cisalhamento_vigas",
+      "titulo": "Cisalhamento em Vigas",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\tau = \\frac{V \\cdot Q}{I \\cdot t}",
+      "resumo": "Tensão de cisalhamento transversal em um ponto da seção da viga.",
+      "elementos": [
+        {"sigla": "V", "nome": "Força Cortante", "unidade": "N", "valor": 1000},
+        {"sigla": "Q", "nome": "1º Momento Área", "unidade": "m³", "valor": 0.0001},
+        {"sigla": "I", "nome": "Momento Inércia", "unidade": "m⁴", "valor": 0.000002},
+        {"sigla": "t", "nome": "Espessura", "unidade": "m", "valor": 0.02}
+      ],
+      "calculo": "(params) => (params.V * params.Q) / (params.I * params.t)",
+      "eixoX": "V",
+      "labelY": "Tensão τ (Pa)"
+    },
+    {
+      "id": "vaso_pressao_cilindro",
+      "titulo": "Tensão Circunferencial (Cilindro)",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\sigma_1 = \\frac{p \\cdot r}{t}",
+      "resumo": "Tensão Hoop em vasos de pressão de parede fina.",
+      "elementos": [
+        {"sigla": "p", "nome": "Pressão Interna", "unidade": "Pa", "valor": 2000000},
+        {"sigla": "r", "nome": "Raio Interno", "unidade": "m", "valor": 0.5},
+        {"sigla": "t", "nome": "Espessura Parede", "unidade": "m", "valor": 0.01}
+      ],
+      "calculo": "(params) => (params.p * params.r) / params.t",
+      "eixoX": "p",
+      "labelY": "Tensão σ1 (Pa)"
+    },
+    {
+      "id": "carga_critica_euler",
+      "titulo": "Carga Crítica de Euler",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "P_{cr} = \\frac{\\pi^2 E I}{L_e^2}",
+      "resumo": "Carga máxima antes da flambagem em colunas esbeltas.",
+      "elementos": [
+        {"sigla": "E", "nome": "Módulo Young", "unidade": "Pa", "valor": 200000000000},
+        {"sigla": "I", "nome": "Inércia Mínima", "unidade": "m⁴", "valor": 0.000002},
+        {"sigla": "Le", "nome": "Comprimento Ef.", "unidade": "m", "valor": 3.0}
+      ],
+      "calculo": "(params) => (Math.pow(Math.PI, 2) * params.E * params.I) / Math.pow(params.Le, 2)",
+      "eixoX": "Le",
+      "labelY": "Carga Pcr (N)"
+    },
+    {
+      "id": "tensao_von_mises",
+      "titulo": "Tensão de Von Mises",
+      "categoria": "Resistência dos Materiais",
+      "equacao": "\\sigma_{vm} = \\sqrt{\\sigma_x^2 - \\sigma_x\\sigma_y + \\sigma_y^2 + 3\\tau_{xy}^2}",
+      "resumo": "Critério de falha para materiais dúcteis sob tensões combinadas.",
+      "elementos": [
+        {"sigla": "sx", "nome": "Tensão em x", "unidade": "Pa", "valor": 50000000},
+        {"sigla": "sy", "nome": "Tensão em y", "unidade": "Pa", "valor": 20000000},
+        {"sigla": "txy", "nome": "Cisalhamento", "unidade": "Pa", "valor": 10000000}
+      ],
+      "calculo": "(params) => Math.sqrt(Math.pow(params.sx, 2) - (params.sx * params.sy) + Math.pow(params.sy, 2) + 3 * Math.pow(params.txy, 2))",
+      "eixoX": "sx",
+      "labelY": "Tensão Eq. (Pa)"
+    },
+    {
+      "id": "numero_mols",
+      "titulo": "Número de Mols",
+      "categoria": "Química Geral",
+      "equacao": "n = \\frac{m}{MM}",
+      "resumo": "Converte a massa de uma substância na sua quantidade de matéria correspondente.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "g", "valor": 10},
+        {"sigla": "MM", "nome": "Massa Molar", "unidade": "g/mol", "valor": 58.5}
+      ],
+      "calculo": "(params) => params.m / params.MM",
+      "eixoX": "m",
+      "labelY": "Quantidade de matéria (mol)"
+    },
+    {
+      "id": "densidade_absoluta_quim",
+      "titulo": "Densidade Absoluta",
+      "categoria": "Química Geral",
+      "equacao": "d = \\frac{m}{V}",
+      "resumo": "Relação entre a massa de um corpo e o volume que ele ocupa.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "g", "valor": 100},
+        {"sigla": "V", "nome": "Volume", "unidade": "cm³", "valor": 50}
+      ],
+      "calculo": "(params) => params.m / params.V",
+      "eixoX": "V",
+      "labelY": "Densidade (g/cm³)"
+    },
+    {
+      "id": "densidade_gas_ideal",
+      "titulo": "Densidade de Gás Ideal",
+      "categoria": "Química Geral",
+      "equacao": "d = \\frac{P \\cdot MM}{R \\cdot T}",
+      "resumo": "Calcula a densidade de um gás em função de P e T.",
+      "elementos": [
+        {"sigla": "P", "nome": "Pressão", "unidade": "atm", "valor": 1},
+        {"sigla": "MM", "nome": "Massa Molar", "unidade": "g/mol", "valor": 44},
+        {"sigla": "R", "nome": "Constante", "unidade": "atm.L/mol.K", "valor": 0.082},
+        {"sigla": "T", "nome": "Temp. Absoluta", "unidade": "K", "valor": 298}
+      ],
+      "calculo": "(params) => (params.P * params.MM) / (params.R * params.T)",
+      "eixoX": "T",
+      "labelY": "Densidade (g/L)"
+    },
+    {
+      "id": "concentracao_comum",
+      "titulo": "Concentração Comum",
+      "categoria": "Química Geral",
+      "equacao": "C = \\frac{m_1}{V}",
+      "resumo": "Indica a massa de soluto dissolvida em cada litro de solução.",
+      "elementos": [
+        {"sigla": "m1", "nome": "Massa Soluto", "unidade": "g", "valor": 20},
+        {"sigla": "V", "nome": "Volume Solução", "unidade": "L", "valor": 0.5}
+      ],
+      "calculo": "(params) => params.m1 / params.V",
+      "eixoX": "m1",
+      "labelY": "Concentração (g/L)"
+    },
+    {
+      "id": "molaridade",
+      "titulo": "Molaridade (Concentração Molar)",
+      "categoria": "Química Geral",
+      "equacao": "M = \\frac{m_1}{MM_1 \\cdot V}",
+      "resumo": "Indica quantos mols de soluto há em um litro de solução.",
+      "elementos": [
+        {"sigla": "m1", "nome": "Massa Soluto", "unidade": "g", "valor": 40},
+        {"sigla": "MM1", "nome": "Massa Molar", "unidade": "g/mol", "valor": 40},
+        {"sigla": "V", "nome": "Volume Solução", "unidade": "L", "valor": 1}
+      ],
+      "calculo": "(params) => params.m1 / (params.MM1 * params.V)",
+      "eixoX": "m1",
+      "labelY": "Molaridade (mol/L)"
+    },
+    {
+      "id": "titulo_massa",
+      "titulo": "Título em Massa",
+      "categoria": "Química Geral",
+      "equacao": "T = \\frac{m_1}{m_{total}}",
+      "resumo": "Fração em massa do soluto em relação à massa total da solução.",
+      "elementos": [
+        {"sigla": "m1", "nome": "Massa Soluto", "unidade": "g", "valor": 10},
+        {"sigla": "mt", "nome": "Massa Total", "unidade": "g", "valor": 100}
+      ],
+      "calculo": "(params) => params.m1 / params.mt",
+      "eixoX": "m1",
+      "labelY": "Título (decimal)"
+    },
+    {
+      "id": "fracao_molar",
+      "titulo": "Fração Molar",
+      "categoria": "Química Geral",
+      "equacao": "x_1 = \\frac{n_1}{n_1 + n_2}",
+      "resumo": "Razão entre o número de mols de um componente e o total da mistura.",
+      "elementos": [
+        {"sigla": "n1", "nome": "Mols Componente", "unidade": "mol", "valor": 2},
+        {"sigla": "n2", "nome": "Mols Outros", "unidade": "mol", "valor": 8}
+      ],
+      "calculo": "(params) => params.n1 / (params.n1 + params.n2)",
+      "eixoX": "n1",
+      "labelY": "Fração Molar"
+    },
+    {
+      "id": "diluicao_solucoes",
+      "titulo": "Diluição de Soluções",
+      "categoria": "Química Geral",
+      "equacao": "M_2 = \\frac{M_1 \\cdot V_1}{V_2}",
+      "resumo": "Calcula a nova concentração após a adição de solvente.",
+      "elementos": [
+        {"sigla": "M1", "nome": "Molaridade Inicial", "unidade": "mol/L", "valor": 1},
+        {"sigla": "V1", "nome": "Volume Inicial", "unidade": "L", "valor": 0.25},
+        {"sigla": "V2", "nome": "Volume Final", "unidade": "L", "valor": 0.5}
+      ],
+      "calculo": "(params) => (params.M1 * params.V1) / params.V2",
+      "eixoX": "V2",
+      "labelY": "Molaridade Final (mol/L)"
+    },
+    {
+      "id": "entalpia_reacao",
+      "titulo": "Variação de Entalpia",
+      "categoria": "Química Geral",
+      "equacao": "\\Delta H = H_p - H_r",
+      "resumo": "Mede a energia térmica trocada em uma reação a pressão constante.",
+      "elementos": [
+        {"sigla": "Hp", "nome": "Entalpia Produtos", "unidade": "kJ", "valor": -500},
+        {"sigla": "Hr", "nome": "Entalpia Reagentes", "unidade": "kJ", "valor": -200}
+      ],
+      "calculo": "(params) => params.Hp - params.Hr",
+      "eixoX": "Hp",
+      "labelY": "ΔH (kJ/mol)"
+    },
+    {
+      "id": "velocidade_media_reacao",
+      "titulo": "Velocidade Média (Cinética)",
+      "categoria": "Química Geral",
+      "equacao": "v = \\frac{|\\Delta[S]|}{\\Delta t}",
+      "resumo": "Rapidez com que um reagente é consumido ou um produto é formado.",
+      "elementos": [
+        {"sigla": "dS", "nome": "Var. Concentração", "unidade": "mol/L", "valor": 0.5},
+        {"sigla": "dt", "nome": "Intervalo Tempo", "unidade": "s", "valor": 10}
+      ],
+      "calculo": "(params) => Math.abs(params.dS) / params.dt",
+      "eixoX": "dt",
+      "labelY": "Velocidade (mol/L.s)"
+    },
+    {
+      "id": "lei_velocidade",
+      "titulo": "Lei da Velocidade",
+      "categoria": "Química Geral",
+      "equacao": "v = k \\cdot [A]^a \\cdot [B]^b",
+      "resumo": "Relaciona a velocidade com as concentrações dos reagentes.",
+      "elementos": [
+        {"sigla": "k", "nome": "Constante k", "unidade": "", "valor": 0.1},
+        {"sigla": "A", "nome": "Concentração [A]", "unidade": "mol/L", "valor": 1},
+        {"sigla": "a", "nome": "Ordem de A", "unidade": "", "valor": 1},
+        {"sigla": "B", "nome": "Concentração [B]", "unidade": "mol/L", "valor": 1},
+        {"sigla": "b", "nome": "Ordem de B", "unidade": "", "valor": 2}
+      ],
+      "calculo": "(params) => params.k * Math.pow(params.A, params.a) * Math.pow(params.B, params.b)",
+      "eixoX": "A",
+      "labelY": "Velocidade v"
+    },
+    {
+      "id": "constante_equilibrio_kc",
+      "titulo": "Equilíbrio Químico (Kc)",
+      "categoria": "Química Geral",
+      "equacao": "K_c = \\frac{[Prod]^c}{[Reag]^a}",
+      "resumo": "Proporção entre produtos e reagentes no equilíbrio.",
+      "elementos": [
+        {"sigla": "P", "nome": "Conc. Produto", "unidade": "mol/L", "valor": 2},
+        {"sigla": "c", "nome": "Coeficiente c", "unidade": "", "valor": 2},
+        {"sigla": "R", "nome": "Conc. Reagente", "unidade": "mol/L", "valor": 1},
+        {"sigla": "a", "nome": "Coeficiente a", "unidade": "", "valor": 1}
+      ],
+      "calculo": "(params) => Math.pow(params.P, params.c) / Math.pow(params.R, params.a)",
+      "eixoX": "P",
+      "labelY": "Kc (Adimensional)"
+    },
+    {
+      "id": "calculo_ph",
+      "titulo": "Cálculo de pH",
+      "categoria": "Química Geral",
+      "equacao": "pH = -\\log[H^+]",
+      "resumo": "Escala logarítmica para medir a acidez de uma solução.",
+      "elementos": [
+        {"sigla": "H", "nome": "Conc. [H+]", "unidade": "mol/L", "valor": 0.001}
+      ],
+      "calculo": "(params) => -Math.log10(params.H)",
+      "eixoX": "H",
+      "labelY": "pH"
+    },
+    {
+      "id": "ddp_pilha",
+      "titulo": "Potencial da Pilha (ddp)",
+      "categoria": "Química Geral",
+      "equacao": "\\Delta E = E_{red(cat)} - E_{red(ano)}",
+      "resumo": "Calcula a voltagem gerada por uma célula galvânica.",
+      "elementos": [
+        {"sigla": "Ec", "nome": "E Red. Cátodo", "unidade": "V", "valor": 0.34},
+        {"sigla": "Ea", "nome": "E Red. Ânodo", "unidade": "V", "valor": -0.76}
+      ],
+      "calculo": "(params) => params.Ec - params.Ea",
+      "eixoX": "Ec",
+      "labelY": "ddp (V)"
+    },
+    {
+      "id": "carga_faraday",
+      "titulo": "Carga Elétrica (Faraday)",
+      "categoria": "Química Geral",
+      "equacao": "Q = i \\cdot t",
+      "resumo": "Quantidade de carga que atravessa o circuito na eletrólise.",
+      "elementos": [
+        {"sigla": "i", "nome": "Corrente", "unidade": "A", "valor": 2},
+        {"sigla": "t", "nome": "Tempo", "unidade": "s", "valor": 100}
+      ],
+      "calculo": "(params) => params.i * params.t",
+      "eixoX": "t",
+      "labelY": "Carga Q (C)"
+    },
+    {
+      "id": "pressao_osmotica",
+      "titulo": "Pressão Osmótica",
+      "categoria": "Química Geral",
+      "equacao": "\\pi = M \\cdot R \\cdot T \\cdot i",
+      "resumo": "Pressão necessária para impedir a osmose.",
+      "elementos": [
+        {"sigla": "M", "nome": "Molaridade", "unidade": "mol/L", "valor": 0.1},
+        {"sigla": "R", "nome": "Constante R", "unidade": "atm.L/mol.K", "valor": 0.082},
+        {"sigla": "T", "nome": "Temp. Kelvin", "unidade": "K", "valor": 300},
+        {"sigla": "i", "nome": "Fator Van't Hoff", "unidade": "", "valor": 1}
+      ],
+      "calculo": "(params) => params.M * params.R * params.T * params.i",
+      "eixoX": "T",
+      "labelY": "Pressão Osmótica (atm)"
+    },
+    {
+      "id": "velocidade_corte",
+      "titulo": "Velocidade de Corte (Vc)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "V_c = \\frac{\\pi \\cdot D \\cdot n}{1000}",
+      "resumo": "Velocidade relativa entre a aresta de corte da ferramenta e a superfície da peça. Fundamental para determinar a vida útil da ferramenta.",
+      "elementos": [
+        {"sigla": "D", "nome": "Diâmetro (Peça/Ferr.)", "unidade": "mm", "valor": 50},
+        {"sigla": "n", "nome": "Rotação", "unidade": "rpm", "valor": 1200}
+      ],
+      "calculo": "(params) => (Math.PI * params.D * params.n) / 1000",
+      "eixoX": "n",
+      "labelY": "Velocidade Vc (m/min)"
+    },
+    {
+      "id": "velocidade_avanco",
+      "titulo": "Velocidade de Avanço (Vf)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "V_f = f \\cdot n",
+      "resumo": "Velocidade com que a ferramenta percorre a superfície da peça. No fresamento, considera-se o número de dentes.",
+      "elementos": [
+        {"sigla": "f", "nome": "Avanço por rot.", "unidade": "mm/rot", "valor": 0.2},
+        {"sigla": "n", "nome": "Rotação", "unidade": "rpm", "valor": 1200}
+      ],
+      "calculo": "(params) => params.f * params.n",
+      "eixoX": "f",
+      "labelY": "Avanço Vf (mm/min)"
+    },
+    {
+      "id": "taxa_remocao_material",
+      "titulo": "Taxa de Remoção de Material (MRR)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "MRR = V_c \\cdot f \\cdot a_p",
+      "resumo": "Volume de material removido por unidade de tempo. É o principal indicador de produtividade na usinagem.",
+      "elementos": [
+        {"sigla": "Vc", "nome": "Veloc. Corte", "unidade": "m/min", "valor": 150},
+        {"sigla": "f", "nome": "Avanço", "unidade": "mm", "valor": 0.25},
+        {"sigla": "ap", "nome": "Profundidade", "unidade": "mm", "valor": 2.0}
+      ],
+      "calculo": "(params) => params.Vc * params.f * params.ap",
+      "eixoX": "ap",
+      "labelY": "MRR (cm³/min)"
+    },
+    {
+      "id": "equacao_taylor",
+      "titulo": "Vida da Ferramenta (Taylor)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "T = (C / V_c)^{1/n}",
+      "resumo": "Relaciona a velocidade de corte com o tempo de vida útil da ferramenta antes da falha.",
+      "elementos": [
+        {"sigla": "Vc", "nome": "Veloc. Corte", "unidade": "m/min", "valor": 180},
+        {"sigla": "C", "nome": "Constante Taylor", "unidade": "", "valor": 400},
+        {"sigla": "n_exp", "nome": "Expoente Taylor", "unidade": "", "valor": 0.125}
+      ],
+      "calculo": "(params) => Math.pow(params.C / params.Vc, 1 / params.n_exp)",
+      "eixoX": "Vc",
+      "labelY": "Vida T (min)"
+    },
+    {
+      "id": "forca_corte",
+      "titulo": "Força de Corte (Fc)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "F_c = K_s \\cdot A_c",
+      "resumo": "Força necessária para vencer a resistência do material. Define a potência necessária da máquina.",
+      "elementos": [
+        {"sigla": "Ks", "nome": "Pressão Específica", "unidade": "N/mm²", "valor": 2000},
+        {"sigla": "Ac", "nome": "Área do Cavaco", "unidade": "mm²", "valor": 0.5}
+      ],
+      "calculo": "(params) => params.Ks * params.Ac",
+      "eixoX": "Ac",
+      "labelY": "Força Fc (N)"
+    },
+    {
+      "id": "rugosidade_teorica",
+      "titulo": "Rugosidade Teórica (Ra)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "R_a = \\frac{f^2}{32 \\cdot r_{\\epsilon}}",
+      "resumo": "Estima o acabamento superficial com base no avanço e no raio de ponta da ferramenta de torneamento.",
+      "elementos": [
+        {"sigla": "f", "nome": "Avanço", "unidade": "mm", "valor": 0.1},
+        {"sigla": "re", "nome": "Raio de Ponta", "unidade": "mm", "valor": 0.8}
+      ],
+      "calculo": "(params) => (Math.pow(params.f, 2) / (32 * params.re)) * 1000",
+      "eixoX": "f",
+      "labelY": "Rugosidade Ra (μm)"
+    },
+    {
+      "id": "deformacao_real",
+      "titulo": "Deformação Real (Conformação)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "\\epsilon = \\ln(L / L_0)",
+      "resumo": "Usada em processos de conformação plástica para medir grandes deformações de forma precisa.",
+      "elementos": [
+        {"sigla": "L", "nome": "Comprimento Final", "unidade": "mm", "valor": 150},
+        {"sigla": "L0", "nome": "Comprimento Inicial", "unidade": "mm", "valor": 100}
+      ],
+      "calculo": "(params) => Math.log(params.L / params.L0)",
+      "eixoX": "L",
+      "labelY": "Deformação ε"
+    },
+    {
+      "id": "regra_chvorinov",
+      "titulo": "Tempo de Solidificação (Chvorinov)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "T_{ts} = C_m \\cdot (V / A)^2",
+      "resumo": "Estima o tempo para o metal fundido solidificar completamente dentro do molde.",
+      "elementos": [
+        {"sigla": "Cm", "nome": "Constante Molde", "unidade": "s/cm²", "valor": 3.0},
+        {"sigla": "V", "nome": "Volume da Peça", "unidade": "cm³", "valor": 1000},
+        {"sigla": "A", "nome": "Área Superficial", "unidade": "cm²", "valor": 600}
+      ],
+      "calculo": "(params) => params.Cm * Math.pow(params.V / params.A, 2)",
+      "eixoX": "V",
+      "labelY": "Tempo Tts (s)"
+    },
+    {
+      "id": "aporte_termico_solda",
+      "titulo": "Aporte Térmico (Heat Input)",
+      "categoria": "Processos de Fabricação",
+      "equacao": "HI = \\frac{\\eta \\cdot U \\cdot I}{v}",
+      "resumo": "Energia introduzida por unidade de comprimento na soldagem. Afeta as propriedades da ZAC.",
+      "elementos": [
+        {"sigla": "n", "nome": "Eficiência (η)", "unidade": "", "valor": 0.8},
+        {"sigla": "U", "nome": "Tensão", "unidade": "V", "valor": 24},
+        {"sigla": "I", "nome": "Corrente", "unidade": "A", "valor": 150},
+        {"sigla": "v", "nome": "Velocidade Solda", "unidade": "mm/s", "valor": 5}
+      ],
+      "calculo": "(params) => (params.n * params.U * params.I) / params.v",
+      "eixoX": "v",
+      "labelY": "Aporte HI (J/mm)"
+    },
+    {
+      "id": "cilindrada_unitaria",
+      "titulo": "Cilindrada Unitária (Vh)",
+      "categoria": "Motores a Combustão",
+      "equacao": "V_h = \\frac{\\pi \\cdot D^2 \\cdot S}{4}",
+      "resumo": "Volume varrido pelo pistão entre o Ponto Morto Inferior (PMI) e o Superior (PMS).",
+      "elementos": [
+        {"sigla": "D", "nome": "Diâmetro (Bore)", "unidade": "mm", "valor": 80},
+        {"sigla": "S", "nome": "Curso (Stroke)", "unidade": "mm", "valor": 90}
+      ],
+      "calculo": "(params) => (Math.PI * Math.pow(params.D, 2) * params.S) / 4 / 1000",
+      "eixoX": "D",
+      "labelY": "Volume (cm³)"
+    },
+    {
+      "id": "cilindrada_total",
+      "titulo": "Cilindrada Total (Vt)",
+      "categoria": "Motores a Combustão",
+      "equacao": "V_t = V_h \\cdot i",
+      "resumo": "Volume total de deslocamento do motor, somando todos os cilindros.",
+      "elementos": [
+        {"sigla": "Vh", "nome": "Cilindrada Unit.", "unidade": "cm³", "valor": 500},
+        {"sigla": "i", "nome": "Nº de Cilindros", "unidade": "", "valor": 4}
+      ],
+      "calculo": "(params) => params.Vh * params.i / 1000",
+      "eixoX": "Vh",
+      "labelY": "Cilindrada (Litros)"
+    },
+    {
+      "id": "taxa_compressao",
+      "titulo": "Taxa de Compressão (rc)",
+      "categoria": "Motores a Combustão",
+      "equacao": "r_c = \\frac{V_h + V_c}{V_c}",
+      "resumo": "Relação entre o volume máximo e o volume mínimo dentro do cilindro.",
+      "elementos": [
+        {"sigla": "Vh", "nome": "Cilindrada Unit.", "unidade": "cm³", "valor": 500},
+        {"sigla": "Vc", "nome": "Vol. Câmara", "unidade": "cm³", "valor": 50}
+      ],
+      "calculo": "(params) => (params.Vh + params.Vc) / params.Vc",
+      "eixoX": "Vc",
+      "labelY": "Taxa rc"
+    },
+    {
+      "id": "velocidade_media_pistao",
+      "titulo": "Velocidade Média do Pistão (Up)",
+      "categoria": "Motores a Combustão",
+      "equacao": "U_p = \\frac{2 \\cdot S \\cdot n}{60}",
+      "resumo": "Velocidade média linear do pistão. Importante para análise de desgaste e inércia.",
+      "elementos": [
+        {"sigla": "S", "nome": "Curso", "unidade": "m", "valor": 0.09},
+        {"sigla": "n", "nome": "Rotação", "unidade": "rpm", "valor": 3000}
+      ],
+      "calculo": "(params) => (2 * params.S * params.n) / 60",
+      "eixoX": "n",
+      "labelY": "Velocidade (m/s)"
+    },
+    {
+      "id": "potencia_efetiva",
+      "titulo": "Potencia Efetiva (Pe)",
+      "categoria": "Motores a Combustão",
+      "equacao": "P_e = \\frac{2 \\pi \\cdot n \\cdot T}{60}",
+      "resumo": "Potência disponível no eixo de manivelas do motor (medida em Watts).",
+      "elementos": [
+        {"sigla": "n", "nome": "Rotação", "unidade": "rpm", "valor": 4000},
+        {"sigla": "T", "nome": "Torque", "unidade": "N.m", "valor": 200}
+      ],
+      "calculo": "(params) => (2 * Math.PI * params.n * params.T) / 60 / 735.5",
+      "eixoX": "n",
+      "labelY": "Potência (cv)"
+    },
+    {
+      "id": "pressao_media_efetiva",
+      "titulo": "Pressão Média Efetiva (PME)",
+      "categoria": "Motores a Combustão",
+      "equacao": "PME = \\frac{P_e \\cdot x}{V_t \\cdot (n/60)}",
+      "resumo": "Pressão teórica constante que produziria o mesmo trabalho por ciclo.",
+      "elementos": [
+        {"sigla": "Pe", "nome": "Potência", "unidade": "W", "valor": 80000},
+        {"sigla": "x", "nome": "Ciclos (4T=2)", "unidade": "", "valor": 2},
+        {"sigla": "Vt", "nome": "Cilindrada Total", "unidade": "m³", "valor": 0.002},
+        {"sigla": "n", "nome": "Rotação", "unidade": "rpm", "valor": 3000}
+      ],
+      "calculo": "(params) => (params.Pe * params.x) / (params.Vt * (params.n / 60)) / 100000",
+      "eixoX": "n",
+      "labelY": "PME (bar)"
+    },
+    {
+      "id": "consumo_especifico",
+      "titulo": "Consumo Específico (bsfc)",
+      "categoria": "Motores a Combustão",
+      "equacao": "ce = \\frac{\\dot{m}_{comb}}{P_e}",
+      "resumo": "Massa de combustível consumida por unidade de potência e tempo.",
+      "elementos": [
+        {"sigla": "m_comb", "nome": "Fluxo Comb.", "unidade": "g/h", "valor": 15000},
+        {"sigla": "Pe", "nome": "Potência", "unidade": "kW", "valor": 75}
+      ],
+      "calculo": "(params) => params.m_comb / params.Pe",
+      "eixoX": "Pe",
+      "labelY": "ce (g/kWh)"
+    },
+    {
+      "id": "eficiencia_volumetrica",
+      "titulo": "Eficiência Volumétrica",
+      "categoria": "Motores a Combustão",
+      "equacao": "\\eta_v = \\frac{m_{ar,real}}{m_{ar,teorica}}",
+      "resumo": "Indica a capacidade do motor de encher os cilindros com a mistura ar/combustível.",
+      "elementos": [
+        {"sigla": "m_real", "nome": "Massa Real", "unidade": "kg", "valor": 0.0018},
+        {"sigla": "m_teorica", "nome": "Massa Teórica", "unidade": "kg", "valor": 0.0022}
+      ],
+      "calculo": "(params) => params.m_real / params.m_teorica",
+      "eixoX": "m_real",
+      "labelY": "Eficiência ηv"
+    },
+    {
+      "id": "eficiencia_otto",
+      "titulo": "Eficiência Ciclo Otto",
+      "categoria": "Motores a Combustão",
+      "equacao": "\\eta_{otto} = 1 - \\frac{1}{r_c^{k-1}}",
+      "resumo": "Rendimento térmico teórico de motores com ignição por centelha.",
+      "elementos": [
+        {"sigla": "rc", "nome": "Taxa Compressão", "unidade": "", "valor": 10},
+        {"sigla": "k", "nome": "Razão Calores", "unidade": "", "valor": 1.4}
+      ],
+      "calculo": "(params) => 1 - (1 / Math.pow(params.rc, params.k - 1))",
+      "eixoX": "rc",
+      "labelY": "Eficiência η"
+    },
+    {
+      "id": "eficiencia_diesel",
+      "titulo": "Eficiência Ciclo Diesel",
+      "categoria": "Motores a Combustão",
+      "equacao": "\\eta_{diesel} = 1 - [\\frac{1}{r_c^{k-1}} \\cdot \\frac{r_{cut}^k - 1}{k(r_{cut} - 1)}]",
+      "resumo": "Rendimento térmico teórico de motores com ignição por compressão.",
+      "elementos": [
+        {"sigla": "rc", "nome": "Taxa Compressão", "unidade": "", "valor": 18},
+        {"sigla": "rcut", "nome": "Razão de Corte", "unidade": "", "valor": 2},
+        {"sigla": "k", "nome": "Razão Calores", "unidade": "", "valor": 1.4}
+      ],
+      "calculo": "(params) => 1 - ((1 / Math.pow(params.rc, params.k - 1)) * ((Math.pow(params.rcut, params.k) - 1) / (params.k * (params.rcut - 1))))",
+      "eixoX": "rc",
+      "labelY": "Eficiência η"
+    },
+    {
+      "id": "razao_ar_combustivel",
+      "titulo": "Razão Ar-Combustível (AFR)",
+      "categoria": "Motores a Combustão",
+      "equacao": "AFR = \\frac{m_{ar}}{m_{comb}}",
+      "resumo": "Proporção de massa entre ar e combustível na mistura.",
+      "elementos": [
+        {"sigla": "mar", "nome": "Massa de Ar", "unidade": "kg", "valor": 14.7},
+        {"sigla": "mcomb", "nome": "Massa Comb.", "unidade": "kg", "valor": 1.0}
+      ],
+      "calculo": "(params) => params.mar / params.mcomb",
+      "eixoX": "mar",
+      "labelY": "AFR"
+    },
+    {
+      "id": "fator_lambda",
+      "titulo": "Fator Lambda (λ)",
+      "categoria": "Motores a Combustão",
+      "equacao": "\\lambda = \\frac{AFR_{real}}{AFR_{esteq}}",
+      "resumo": "Define se a mistura está rica (λ<1), pobre (λ>1) ou estequiométrica (λ=1).",
+      "elementos": [
+        {"sigla": "real", "nome": "AFR Real", "unidade": "", "valor": 14.7},
+        {"sigla": "esteq", "nome": "AFR Estequio.", "unidade": "", "valor": 14.7}
+      ],
+      "calculo": "(params) => params.real / params.esteq",
+      "eixoX": "real",
+      "labelY": "Lambda λ"
+    },
+    {
+      "id": "erro_absoluto",
+      "titulo": "Erro Absoluto (E)",
+      "categoria": "Metrologia",
+      "equacao": "E = X_i - V_v",
+      "resumo": "Diferença entre o valor lido pelo instrumento e o valor real (referência) da grandeza.",
+      "elementos": [
+        {"sigla": "Xi", "nome": "Valor Medido", "unidade": "unid", "valor": 10.05},
+        {"sigla": "Vv", "nome": "Valor Verdadeiro", "unidade": "unid", "valor": 10.00}
+      ],
+      "calculo": "(params) => params.Xi - params.Vv",
+      "eixoX": "Xi",
+      "labelY": "Erro Absoluto"
+    },
+    {
+      "id": "erro_relativo",
+      "titulo": "Erro Relativo (Er)",
+      "categoria": "Metrologia",
+      "equacao": "E_r = (E / V_v) \\cdot 100",
+      "resumo": "Expressa o erro como uma porcentagem do valor verdadeiro, facilitando a comparação de precisão.",
+      "elementos": [
+        {"sigla": "E", "nome": "Erro Absoluto", "unidade": "unid", "valor": 0.05},
+        {"sigla": "Vv", "nome": "Valor Verdadeiro", "unidade": "unid", "valor": 10.00}
+      ],
+      "calculo": "(params) => (params.E / params.Vv) * 100",
+      "eixoX": "E",
+      "labelY": "Erro Relativo (%)"
+    },
+    {
+      "id": "desvio_padrao_amostral",
+      "titulo": "Desvio Padrão Amostral (s)",
+      "categoria": "Metrologia",
+      "equacao": "s = \\sqrt{\\frac{\\sum (X_i - \\bar{X})^2}{n - 1}}",
+      "resumo": "Mede a dispersão dos dados em relação à média. Fundamental para avaliar a repetitividade.",
+      "elementos": [
+        {"sigla": "sum_sq", "nome": "Soma Quad. Desvios", "unidade": "", "valor": 0.025},
+        {"sigla": "n", "nome": "Nº de Medições", "unidade": "", "valor": 5}
+      ],
+      "calculo": "(params) => Math.sqrt(params.sum_sq / (params.n - 1))",
+      "eixoX": "sum_sq",
+      "labelY": "Desvio Padrão (s)"
+    },
+    {
+      "id": "incerteza_tipo_a",
+      "titulo": "Incerteza Padrão Tipo A (uA)",
+      "categoria": "Metrologia",
+      "equacao": "u_A = \\frac{s}{\\sqrt{n}}",
+      "resumo": "Incerteza avaliada por métodos estatísticos a partir de uma série de observações.",
+      "elementos": [
+        {"sigla": "s", "nome": "Desvio Padrão", "unidade": "unid", "valor": 0.015},
+        {"sigla": "n", "nome": "Nº de Medições", "unidade": "", "valor": 9}
+      ],
+      "calculo": "(params) => params.s / Math.sqrt(params.n)",
+      "eixoX": "n",
+      "labelY": "Incerteza uA"
+    },
+    {
+      "id": "incerteza_tipo_b_retangular",
+      "titulo": "Incerteza Tipo B (Retangular)",
+      "categoria": "Metrologia",
+      "equacao": "u_B = \\frac{a}{\\sqrt{3}}",
+      "resumo": "Usada quando a única informação é o limite superior e inferior (ex: resolução do instrumento).",
+      "elementos": [
+        {"sigla": "a", "nome": "Semiamplitude (Erro)", "unidade": "unid", "valor": 0.01}
+      ],
+      "calculo": "(params) => params.a / Math.sqrt(3)",
+      "eixoX": "a",
+      "labelY": "Incerteza uB"
+    },
+    {
+      "id": "incerteza_combinada",
+      "titulo": "Incerteza Combinada (uc)",
+      "categoria": "Metrologia",
+      "equacao": "u_c = \\sqrt{u_A^2 + u_B^2}",
+      "resumo": "Combinação das componentes de incerteza para obter a incerteza padrão total.",
+      "elementos": [
+        {"sigla": "ua", "nome": "Incerteza Tipo A", "unidade": "unid", "valor": 0.005},
+        {"sigla": "ub", "nome": "Incerteza Tipo B", "unidade": "unid", "valor": 0.006}
+      ],
+      "calculo": "(params) => Math.sqrt(Math.pow(params.ua, 2) + Math.pow(params.ub, 2))",
+      "eixoX": "ua",
+      "labelY": "Incerteza Combinada uc"
+    },
+    {
+      "id": "incerteza_expandida",
+      "titulo": "Incerteza Expandida (U)",
+      "categoria": "Metrologia",
+      "equacao": "U = k \\cdot u_c",
+      "resumo": "Define o intervalo em torno do resultado onde se espera encontrar o valor verdadeiro com certa confiança.",
+      "elementos": [
+        {"sigla": "k", "nome": "Fator de Abrangência", "unidade": "", "valor": 2.0},
+        {"sigla": "uc", "nome": "Incerteza Combinada", "unidade": "unid", "valor": 0.008}
+      ],
+      "calculo": "(params) => params.k * params.uc",
+      "eixoX": "uc",
+      "labelY": "Incerteza Expandida U"
+    },
+    {
+      "id": "sensibilidade_instrumento",
+      "titulo": "Sensibilidade (S)",
+      "categoria": "Metrologia",
+      "equacao": "S = \\frac{\\Delta R}{\\Delta G}",
+      "resumo": "Razão entre a variação da resposta do instrumento e a variação da grandeza medida.",
+      "elementos": [
+        {"sigla": "dR", "nome": "Variação Resposta", "unidade": "div", "valor": 5},
+        {"sigla": "dG", "nome": "Variação Grandeza", "unidade": "mm", "valor": 0.1}
+      ],
+      "calculo": "(params) => params.dR / params.dG",
+      "eixoX": "dG",
+      "labelY": "Sensibilidade S"
+    },
+    {
+      "id": "repetitividade_ev",
+      "titulo": "Repetitividade (EV)",
+      "categoria": "Metrologia",
+      "equacao": "EV = \\bar{R} \\cdot K_1",
+      "resumo": "Variação do equipamento observada com o mesmo operador e mesma peça (Gage R&R).",
+      "elementos": [
+        {"sigla": "R_med", "nome": "Amplitude Média", "unidade": "unid", "valor": 0.02},
+        {"sigla": "K1", "nome": "Constante K1", "unidade": "", "valor": 3.05}
+      ],
+      "calculo": "(params) => params.R_med * params.K1",
+      "eixoX": "R_med",
+      "labelY": "Variação EV"
+    },
+    {
+      "id": "reprodutibilidade_av",
+      "titulo": "Reproduzibilidade (AV)",
+      "categoria": "Metrologia",
+      "equacao": "AV = \\sqrt{(X_{diff} \\cdot K_2)^2 - \\frac{EV^2}{n \\cdot r}}",
+      "resumo": "Variação observada na média das medições feitas por diferentes operadores (Gage R&R).",
+      "elementos": [
+        {"sigla": "Xdiff", "nome": "Dif. Médias Oper.", "unidade": "unid", "valor": 0.01},
+        {"sigla": "K2", "nome": "Constante K2", "unidade": "", "valor": 2.7},
+        {"sigla": "EV", "nome": "Repetitividade EV", "unidade": "unid", "valor": 0.06},
+        {"sigla": "n", "nome": "Nº Peças", "unidade": "", "valor": 10},
+        {"sigla": "r", "nome": "Nº Ensaios", "unidade": "", "valor": 3}
+      ],
+      "calculo": "(params) => Math.sqrt(Math.pow(params.Xdiff * params.K2, 2) - (Math.pow(params.EV, 2) / (params.n * params.r)))",
+      "eixoX": "Xdiff",
+      "labelY": "Variação AV"
+    },
+    {
+      "id": "gage_rr_total",
+      "titulo": "Gage R&R Total",
+      "categoria": "Metrologia",
+      "equacao": "GRR = \\sqrt{EV^2 + AV^2}",
+      "resumo": "Variação total do sistema de medição, combinando repetitividade e reprodutibilidade.",
+      "elementos": [
+        {"sigla": "EV", "nome": "Repetitividade", "unidade": "unid", "valor": 0.06},
+        {"sigla": "AV", "nome": "Reproduzibilidade", "unidade": "unid", "valor": 0.03}
+      ],
+      "calculo": "(params) => Math.sqrt(Math.pow(params.EV, 2) + Math.pow(params.AV, 2))",
+      "eixoX": "EV",
+      "labelY": "GRR Total"
+    },
+    {
+      "id": "freq_natural_angular",
+      "titulo": "Frequência Natural Angular (ωn)",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "\\omega_n = \\sqrt{\\frac{k}{m}}",
+      "resumo": "Frequência na qual o sistema oscila naturalmente após um distúrbio inicial, sem forças externas.",
+      "elementos": [
+        {"sigla": "k", "nome": "Rigidez", "unidade": "N/m", "valor": 1000},
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 10}
+      ],
+      "calculo": "(params) => Math.sqrt(params.k / params.m)",
+      "eixoX": "k",
+      "labelY": "ωn (rad/s)"
+    },
+    {
+      "id": "coef_amortecimento_critico",
+      "titulo": "Amortecimento Crítico (cc)",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "c_c = 2 \\sqrt{k \\cdot m}",
+      "resumo": "O menor valor de amortecimento para o qual o sistema retorna ao equilíbrio sem oscilar.",
+      "elementos": [
+        {"sigla": "k", "nome": "Rigidez", "unidade": "N/m", "valor": 1000},
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 10}
+      ],
+      "calculo": "(params) => 2 * Math.sqrt(params.k * params.m)",
+      "eixoX": "m",
+      "labelY": "cc (N.s/m)"
+    },
+    {
+      "id": "fator_amortecimento",
+      "titulo": "Fator de Amortecimento (ζ)",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "\\zeta = \\frac{c}{c_c}",
+      "resumo": "Razão adimensional que define o comportamento do sistema: subamortecido (<1), crítico (=1) ou superamortecido (>1).",
+      "elementos": [
+        {"sigla": "c", "nome": "Coef. Amortecimento", "unidade": "N.s/m", "valor": 50},
+        {"sigla": "cc", "nome": "Amort. Crítico", "unidade": "N.s/m", "valor": 200}
+      ],
+      "calculo": "(params) => params.c / params.cc",
+      "eixoX": "c",
+      "labelY": "Zeta (ζ)"
+    },
+    {
+      "id": "freq_natural_amortecida",
+      "titulo": "Frequência Natural Amortecida (ωd)",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "\\omega_d = \\omega_n \\sqrt{1 - \\zeta^2}",
+      "resumo": "A frequência real de oscilação de um sistema que possui amortecimento viscoso.",
+      "elementos": [
+        {"sigla": "wn", "nome": "Freq. Natural", "unidade": "rad/s", "valor": 10},
+        {"sigla": "zeta", "nome": "Fator Amort.", "unidade": "", "valor": 0.2}
+      ],
+      "calculo": "(params) => params.wn * Math.sqrt(1 - Math.pow(params.zeta, 2))",
+      "eixoX": "zeta",
+      "labelY": "ωd (rad/s)"
+    },
+    {
+      "id": "decremento_logaritmico",
+      "titulo": "Decremento Logarítmico (δ)",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "\\delta = \\frac{2 \\pi \\zeta}{\\sqrt{1 - \\zeta^2}}",
+      "resumo": "Mede a taxa de decaimento da amplitude das oscilações em sistemas subamortecidos.",
+      "elementos": [
+        {"sigla": "zeta", "nome": "Fator Amort.", "unidade": "", "valor": 0.1}
+      ],
+      "calculo": "(params) => (2 * Math.PI * params.zeta) / Math.sqrt(1 - Math.pow(params.zeta, 2))",
+      "eixoX": "zeta",
+      "labelY": "Delta (δ)"
+    },
+    {
+      "id": "fator_amplificacao",
+      "titulo": "Fator de Amplificação Dinâmica (M)",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "M = \\frac{1}{\\sqrt{(1 - r^2)^2 + (2 \\zeta r)^2}}",
+      "resumo": "Razão entre a amplitude dinâmica e a deflexão estática. Mostra o efeito da Ressonância quando r se aproxima de 1.",
+      "elementos": [
+        {"sigla": "r", "nome": "Razão Freq (ω/ωn)", "unidade": "", "valor": 0.8},
+        {"sigla": "zeta", "nome": "Fator Amort.", "unidade": "", "valor": 0.1}
+      ],
+      "calculo": "(params) => 1 / Math.sqrt(Math.pow(1 - Math.pow(params.r, 2), 2) + Math.pow(2 * params.zeta * params.r, 2))",
+      "eixoX": "r",
+      "labelY": "Amplificação (M)"
+    },
+    {
+      "id": "transmissibilidade_forca",
+      "titulo": "Transmissibilidade de Força (TR)",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "TR = \\frac{\\sqrt{1 + (2 \\zeta r)^2}}{\\sqrt{(1 - r^2)^2 + (2 \\zeta r)^2}}",
+      "resumo": "Razão entre a força transmitida à base e a força de excitação. O isolamento ocorre quando TR < 1 (r > √2).",
+      "elementos": [
+        {"sigla": "r", "nome": "Razão Freq (ω/ωn)", "unidade": "", "valor": 2.0},
+        {"sigla": "zeta", "nome": "Fator Amort.", "unidade": "", "valor": 0.1}
+      ],
+      "calculo": "(params) => Math.sqrt(1 + Math.pow(2 * params.zeta * params.r, 2)) / Math.sqrt(Math.pow(1 - Math.pow(params.r, 2), 2) + Math.pow(2 * params.zeta * params.r, 2))",
+      "eixoX": "r",
+      "labelY": "Transmissibilidade (TR)"
+    },
+    {
+      "id": "amplitude_desbalanceamento",
+      "titulo": "Amplitude por Desbalanceamento",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "X = \\frac{m_e \\cdot e \\cdot r^2}{M \\sqrt{(1 - r^2)^2 + (2 \\zeta r)^2}}",
+      "resumo": "Calcula a vibração causada por uma massa descentralizada em máquinas rotativas.",
+      "elementos": [
+        {"sigla": "me", "nome": "Massa Desbal.", "unidade": "kg", "valor": 0.1},
+        {"sigla": "e", "nome": "Excentricidade", "unidade": "m", "valor": 0.05},
+        {"sigla": "r", "nome": "Razão Freq.", "unidade": "", "valor": 1.2},
+        {"sigla": "M_total", "nome": "Massa Máquina", "unidade": "kg", "valor": 50},
+        {"sigla": "zeta", "nome": "Fator Amort.", "unidade": "", "valor": 0.1}
+      ],
+      "calculo": "(params) => (params.me * params.e * Math.pow(params.r, 2)) / (params.M_total * Math.sqrt(Math.pow(1 - Math.pow(params.r, 2), 2) + Math.pow(2 * params.zeta * params.r, 2)))",
+      "eixoX": "r",
+      "labelY": "Amplitude X (m)"
+    },
+    {
+      "id": "velocidade_onda_corda",
+      "titulo": "Velocidade de Onda (Corda)",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "c = \\sqrt{\\frac{T}{\\mu}}",
+      "resumo": "Velocidade de propagação de ondas transversais em uma corda tensionada.",
+      "elementos": [
+        {"sigla": "T", "nome": "Tensão", "unidade": "N", "valor": 100},
+        {"sigla": "mu", "nome": "Densidade Linear", "unidade": "kg/m", "valor": 0.05}
+      ],
+      "calculo": "(params) => Math.sqrt(params.T / params.mu)",
+      "eixoX": "T",
+      "labelY": "Velocidade c (m/s)"
+    },
+    {
+      "id": "velocidade_critica_eixo",
+      "titulo": "Velocidade Crítica de Eixos",
+      "categoria": "Mecânica Vibratória",
+      "equacao": "\\omega_{crit} = \\sqrt{\\frac{k}{m}}",
+      "resumo": "Velocidade de rotação que coincide com a frequência natural lateral do eixo (Whirling).",
+      "elementos": [
+        {"sigla": "k", "nome": "Rigidez Transv.", "unidade": "N/m", "valor": 5000},
+        {"sigla": "m", "nome": "Massa Rotor", "unidade": "kg", "valor": 2}
+      ],
+      "calculo": "(params) => Math.sqrt(params.k / params.m)",
+      "eixoX": "k",
+      "labelY": "ω_crit (rad/s)"
+    },
+    {
+      "id": "velocidade_media",
+      "titulo": "Velocidade Escalar Média",
+      "categoria": "Mecânica Geral",
+      "equacao": "v_m = \\frac{\\Delta S}{\\Delta t}",
+      "resumo": "Mede a rapidez com que a posição de um corpo muda ao longo do tempo em um trajeto.",
+      "elementos": [
+        {"sigla": "dS", "nome": "Deslocamento", "unidade": "m", "valor": 100},
+        {"sigla": "dt", "nome": "Tempo", "unidade": "s", "valor": 10}
+      ],
+      "calculo": "(params) => params.dS / params.dt",
+      "eixoX": "dt",
+      "labelY": "Velocidade (m/s)"
+    },
+    {
+      "id": "aceleracao_media",
+      "titulo": "Aceleração Escalar Média",
+      "categoria": "Mecânica Geral",
+      "equacao": "a_m = \\frac{\\Delta v}{\\Delta t}",
+      "resumo": "Mede a taxa de variação da velocidade de um corpo no decorrer do tempo.",
+      "elementos": [
+        {"sigla": "dv", "nome": "Var. Velocidade", "unidade": "m/s", "valor": 20},
+        {"sigla": "dt", "nome": "Tempo", "unidade": "s", "valor": 5}
+      ],
+      "calculo": "(params) => params.dv / params.dt",
+      "eixoX": "dt",
+      "labelY": "Aceleração (m/s²)"
+    },
+    {
+      "id": "torricelli",
+      "titulo": "Equação de Torricelli",
+      "categoria": "Mecânica Geral",
+      "equacao": "v^2 = v_0^2 + 2 \\cdot a \\cdot \\Delta S",
+      "resumo": "Permite calcular a velocidade final sem a necessidade do intervalo de tempo.",
+      "elementos": [
+        {"sigla": "v0", "nome": "Veloc. Inicial", "unidade": "m/s", "valor": 0},
+        {"sigla": "a", "nome": "Aceleração", "unidade": "m/s²", "valor": 9.81},
+        {"sigla": "dS", "nome": "Deslocamento", "unidade": "m", "valor": 10}
+      ],
+      "calculo": "(params) => Math.sqrt(Math.pow(params.v0, 2) + 2 * params.a * params.dS)",
+      "eixoX": "dS",
+      "labelY": "Velocidade v (m/s)"
+    },
+    {
+      "id": "segunda_lei_newton",
+      "titulo": "Segunda Lei de Newton (PFD)",
+      "categoria": "Mecânica Geral",
+      "equacao": "F_r = m \\cdot a",
+      "resumo": "A força resultante é o produto da massa pela aceleração adquirida.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 50},
+        {"sigla": "a", "nome": "Aceleração", "unidade": "m/s²", "valor": 2}
+      ],
+      "calculo": "(params) => params.m * params.a",
+      "eixoX": "a",
+      "labelY": "Força Fr (N)"
+    },
+    {
+      "id": "forca_peso",
+      "titulo": "Força Peso",
+      "categoria": "Mecânica Geral",
+      "equacao": "P = m \\cdot g",
+      "resumo": "Força de atração gravitacional exercida por um planeta sobre um corpo.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 70},
+        {"sigla": "g", "nome": "Gravidade", "unidade": "m/s²", "valor": 9.81}
+      ],
+      "calculo": "(params) => params.m * params.g",
+      "eixoX": "m",
+      "labelY": "Peso (N)"
+    },
+    {
+      "id": "forca_atrito",
+      "titulo": "Força de Atrito",
+      "categoria": "Mecânica Geral",
+      "equacao": "f_{at} = \\mu \\cdot N",
+      "resumo": "Força que se opõe ao movimento ou tendência de movimento entre superfícies.",
+      "elementos": [
+        {"sigla": "mu", "nome": "Coef. Atrito", "unidade": "", "valor": 0.3},
+        {"sigla": "N", "nome": "Força Normal", "unidade": "N", "valor": 500}
+      ],
+      "calculo": "(params) => params.mu * params.N",
+      "eixoX": "N",
+      "labelY": "Fat (N)"
+    },
+    {
+      "id": "trabalho_forca",
+      "titulo": "Trabalho de uma Força",
+      "categoria": "Mecânica Geral",
+      "equacao": "W = F \\cdot d \\cdot \\cos(\\theta)",
+      "resumo": "Energia transferida por uma força ao deslocar um corpo por uma distância d.",
+      "elementos": [
+        {"sigla": "F", "nome": "Força", "unidade": "N", "valor": 100},
+        {"sigla": "d", "nome": "Deslocamento", "unidade": "m", "valor": 5},
+        {"sigla": "theta", "nome": "Ângulo (rad)", "unidade": "rad", "valor": 0}
+      ],
+      "calculo": "(params) => params.F * params.d * Math.cos(params.theta)",
+      "eixoX": "d",
+      "labelY": "Trabalho (J)"
+    },
+    {
+      "id": "energia_cinetica",
+      "titulo": "Energia Cinética",
+      "categoria": "Mecânica Geral",
+      "equacao": "E_c = \\frac{1}{2} m \\cdot v^2",
+      "resumo": "Energia associada ao estado de movimento de um corpo.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 10},
+        {"sigla": "v", "nome": "Velocidade", "unidade": "m/s", "valor": 5}
+      ],
+      "calculo": "(params) => 0.5 * params.m * Math.pow(params.v, 2)",
+      "eixoX": "v",
+      "labelY": "Energia Ec (J)"
+    },
+    {
+      "id": "potencia_mecânica",
+      "titulo": "Potência Mecânica Média",
+      "categoria": "Mecânica Geral",
+      "equacao": "P = \\frac{W}{\\Delta t}",
+      "resumo": "Taxa de realização de trabalho por unidade de tempo.",
+      "elementos": [
+        {"sigla": "W", "nome": "Trabalho", "unidade": "J", "valor": 1000},
+        {"sigla": "dt", "nome": "Tempo", "unidade": "s", "valor": 10}
+      ],
+      "calculo": "(params) => params.W / params.dt",
+      "eixoX": "dt",
+      "labelY": "Potência (W)"
+    },
+    {
+      "id": "quantidade_movimento",
+      "titulo": "Quantidade de Movimento (Momentum)",
+      "categoria": "Mecânica Geral",
+      "equacao": "Q = m \\cdot v",
+      "resumo": "Grandeza vetorial que relaciona a massa de um corpo com sua velocidade.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 80},
+        {"sigla": "v", "nome": "Velocidade", "unidade": "m/s", "valor": 2}
+      ],
+      "calculo": "(params) => params.m * params.v",
+      "eixoX": "v",
+      "labelY": "Q (kg.m/s)"
+    },
+    {
+      "id": "torque_momento",
+      "titulo": "Momento de uma Força (Torque)",
+      "categoria": "Mecânica Geral",
+      "equacao": "M = F \\cdot d",
+      "resumo": "Tendência de uma força em rotacionar um corpo em torno de um eixo.",
+      "elementos": [
+        {"sigla": "F", "nome": "Força", "unidade": "N", "valor": 50},
+        {"sigla": "d", "nome": "Braço de Alavanca", "unidade": "m", "valor": 0.5}
+      ],
+      "calculo": "(params) => params.F * params.d",
+      "eixoX": "d",
+      "labelY": "Torque (N.m)"
+    },
+    {
+      "id": "gravitacao_universal",
+      "titulo": "Lei da Gravitação de Newton",
+      "categoria": "Mecânica Geral",
+      "equacao": "F = G \\cdot \\frac{M \\cdot m}{d^2}",
+      "resumo": "Força de atração mútua entre dois corpos com massa.",
+      "elementos": [
+        {"sigla": "G", "nome": "Constante G", "unidade": "N.m²/kg²", "valor": 6.67e-11},
+        {"sigla": "M1", "nome": "Massa 1", "unidade": "kg", "valor": 5.97e24},
+        {"sigla": "M2", "nome": "Massa 2", "unidade": "kg", "valor": 70},
+        {"sigla": "d", "nome": "Distância", "unidade": "m", "valor": 6371000}
+      ],
+      "calculo": "(params) => params.G * (params.M1 * params.M2) / Math.pow(params.d, 2)",
+      "eixoX": "d",
+      "labelY": "Força F (N)"
+    },
+    {
+      "id": "massa_especifica",
+      "titulo": "Massa Específica (ρ)",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "\\rho = \\frac{m}{V}",
+      "resumo": "Representa a quantidade de massa de um fluido contida em uma unidade de volume.",
+      "elementos": [
+        {"sigla": "m", "nome": "Massa", "unidade": "kg", "valor": 1000},
+        {"sigla": "V", "nome": "Volume", "unidade": "m³", "valor": 1}
+      ],
+      "calculo": "(params) => params.m / params.V",
+      "eixoX": "V",
+      "labelY": "Massa Específica (kg/m³)"
+    },
+    {
+      "id": "peso_especifico",
+      "titulo": "Peso Específico (γ)",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "\\gamma = \\rho \\cdot g",
+      "resumo": "Representa o peso de um fluido por unidade de volume.",
+      "elementos": [
+        {"sigla": "rho", "nome": "Massa Específica", "unidade": "kg/m³", "valor": 1000},
+        {"sigla": "g", "nome": "Gravidade", "unidade": "m/s²", "valor": 9.81}
+      ],
+      "calculo": "(params) => params.rho * params.g",
+      "eixoX": "rho",
+      "labelY": "Peso Específico (N/m³)"
+    },
+    {
+      "id": "lei_stevin",
+      "titulo": "Lei de Stevin (Pressão Hidrostática)",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "P = P_{atm} + \\rho \\cdot g \\cdot h",
+      "resumo": "Calcula a pressão em um ponto de um fluido em repouso a uma determinada profundidade.",
+      "elementos": [
+        {"sigla": "Patm", "nome": "Pressão Atm", "unidade": "Pa", "valor": 101325},
+        {"sigla": "rho", "nome": "Densidade", "unidade": "kg/m³", "valor": 1000},
+        {"sigla": "g", "nome": "Gravidade", "unidade": "m/s²", "valor": 9.81},
+        {"sigla": "h", "nome": "Profundidade", "unidade": "m", "valor": 10}
+      ],
+      "calculo": "(params) => params.Patm + (params.rho * params.g * params.h)",
+      "eixoX": "h",
+      "labelY": "Pressão (Pa)"
+    },
+    {
+      "id": "empuxo_arquimedes",
+      "titulo": "Princípio de Arquimedes (Empuxo)",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "E = \\rho \\cdot g \\cdot V_{sub}",
+      "resumo": "Força vertical para cima exercida por um fluido sobre um corpo submerso.",
+      "elementos": [
+        {"sigla": "rho", "nome": "Densidade Fluido", "unidade": "kg/m³", "valor": 1000},
+        {"sigla": "g", "nome": "Gravidade", "unidade": "m/s²", "valor": 9.81},
+        {"sigla": "Vsub", "nome": "Volume Submerso", "unidade": "m³", "valor": 0.5}
+      ],
+      "calculo": "(params) => params.rho * params.g * params.Vsub",
+      "eixoX": "Vsub",
+      "labelY": "Empuxo (N)"
+    },
+    {
+      "id": "vazao_volumetrica",
+      "titulo": "Vazão Volumétrica (Q)",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "Q = A \\cdot v",
+      "resumo": "Volume de fluido que atravessa uma seção por unidade de tempo.",
+      "elementos": [
+        {"sigla": "A", "nome": "Área da Seção", "unidade": "m²", "valor": 0.05},
+        {"sigla": "v", "nome": "Velocidade", "unidade": "m/s", "valor": 2}
+      ],
+      "calculo": "(params) => params.A * params.v",
+      "eixoX": "v",
+      "labelY": "Vazão (m³/s)"
+    },
+    {
+      "id": "equacao_continuidade",
+      "titulo": "Equação da Continuidade",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "v_2 = \\frac{v_1 \\cdot A_1}{A_2}",
+      "resumo": "Princípio da conservação de massa para escoamentos incompressíveis em dutos.",
+      "elementos": [
+        {"sigla": "v1", "nome": "Velocidade 1", "unidade": "m/s", "valor": 1},
+        {"sigla": "A1", "nome": "Área 1", "unidade": "m²", "valor": 0.1},
+        {"sigla": "A2", "nome": "Área 2", "unidade": "m²", "valor": 0.05}
+      ],
+      "calculo": "(params) => (params.v1 * params.A1) / params.A2",
+      "eixoX": "A2",
+      "labelY": "Velocidade v2 (m/s)"
+    },
+    {
+      "id": "equacao_bernoulli",
+      "titulo": "Equação de Bernoulli",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "P + \\frac{1}{2} \\rho v^2 + \\rho g h = Const",
+      "resumo": "Relaciona pressão, velocidade e altura em um fluido ideal e incompressível.",
+      "elementos": [
+        {"sigla": "P", "nome": "Pressão", "unidade": "Pa", "valor": 200000},
+        {"sigla": "rho", "nome": "Densidade", "unidade": "kg/m³", "valor": 1000},
+        {"sigla": "v", "nome": "Velocidade", "unidade": "m/s", "valor": 3},
+        {"sigla": "g", "nome": "Gravidade", "unidade": "m/s²", "valor": 9.81},
+        {"sigla": "h", "nome": "Cota (Altura)", "unidade": "m", "valor": 5}
+      ],
+      "calculo": "(params) => params.P + 0.5 * params.rho * Math.pow(params.v, 2) + params.rho * params.g * params.h",
+      "eixoX": "v",
+      "labelY": "Energia Total (Pa)"
+    },
+    {
+      "id": "perda_carga_darcy",
+      "titulo": "Perda de Carga (Darcy-Weisbach)",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "h_f = f \\cdot \\frac{L}{D} \\cdot \\frac{v^2}{2g}",
+      "resumo": "Calcula a queda de energia devido ao atrito em tubulações.",
+      "elementos": [
+        {"sigla": "f", "nome": "Fator de Atrito", "unidade": "", "valor": 0.02},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 100},
+        {"sigla": "D", "nome": "Diâmetro", "unidade": "m", "valor": 0.1},
+        {"sigla": "v", "nome": "Velocidade", "unidade": "m/s", "valor": 2},
+        {"sigla": "g", "nome": "Gravidade", "unidade": "m/s²", "valor": 9.81}
+      ],
+      "calculo": "(params) => params.f * (params.L / params.D) * (Math.pow(params.v, 2) / (2 * params.g))",
+      "eixoX": "v",
+      "labelY": "Perda de Carga (m)"
+    },
+    {
+      "id": "numero_reynolds_flu",
+      "titulo": "Número de Reynolds",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "Re = \\frac{\\rho \\cdot v \\cdot D}{\\mu}",
+      "resumo": "Parâmetro que define se o escoamento é laminar ou turbulento.",
+      "elementos": [
+        {"sigla": "rho", "nome": "Densidade", "unidade": "kg/m³", "valor": 1000},
+        {"sigla": "v", "nome": "Velocidade", "unidade": "m/s", "valor": 2},
+        {"sigla": "D", "nome": "Diâmetro", "unidade": "m", "valor": 0.05},
+        {"sigla": "mu", "nome": "Viscosidade Din.", "unidade": "Pa.s", "valor": 0.001}
+      ],
+      "calculo": "(params) => (params.rho * params.v * params.D) / params.mu",
+      "eixoX": "v",
+      "labelY": "Re (Adimensional)"
+    },
+    {
+      "id": "fator_atrito_laminar",
+      "titulo": "Fator de Atrito (Laminar)",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "f = 64 / Re",
+      "resumo": "Fator de atrito para escoamentos em tubos circulares onde Re < 2300.",
+      "elementos": [
+        {"sigla": "Re", "nome": "Reynolds", "unidade": "", "valor": 1500}
+      ],
+      "calculo": "(params) => 64 / params.Re",
+      "eixoX": "Re",
+      "labelY": "Fator de Atrito f"
+    },
+    {
+      "id": "forca_arrasto",
+      "titulo": "Força de Arrasto (Drag Force)",
+      "categoria": "Mecânica dos Fluidos",
+      "equacao": "F_d = \\frac{1}{2} C_d \\cdot \\rho \\cdot A \\cdot v^2",
+      "resumo": "Força de resistência oposta ao movimento de um corpo através de um fluido.",
+      "elementos": [
+        {"sigla": "Cd", "nome": "Coef. de Arrasto", "unidade": "", "valor": 0.47},
+        {"sigla": "rho", "nome": "Densidade Fluido", "unidade": "kg/m³", "valor": 1.22},
+        {"sigla": "A", "nome": "Área Frontal", "unidade": "m²", "valor": 2},
+        {"sigla": "v", "nome": "Velocidade", "unidade": "m/s", "valor": 30}
+      ],
+      "calculo": "(params) => 0.5 * params.Cd * params.rho * params.A * Math.pow(params.v, 2)",
+      "eixoX": "v",
+      "labelY": "Arrasto (N)"
+    },
+    {
+      "id": "tensao_media_fadiga",
+      "titulo": "Tensão Média (σm)",
+      "categoria": "Fadiga",
+      "equacao": "\\sigma_m = \\frac{\\sigma_{max} + \\sigma_{min}}{2}",
+      "resumo": "Componente estática da carga que atua no material durante um ciclo de fadiga.",
+      "elementos": [
+        {"sigla": "smax", "nome": "Tensão Máxima", "unidade": "MPa", "valor": 200},
+        {"sigla": "smin", "nome": "Tensão Mínima", "unidade": "MPa", "valor": 50}
+      ],
+      "calculo": "(params) => (params.smax + params.smin) / 2",
+      "eixoX": "smax",
+      "labelY": "Tensão Média (MPa)"
+    },
+    {
+      "id": "tensao_alternada",
+      "titulo": "Tensão Alternada (σa)",
+      "categoria": "Fadiga",
+      "equacao": "\\sigma_a = \\frac{|\\sigma_{max} - \\sigma_{min}|}{2}",
+      "resumo": "Amplitude da tensão variável responsável pela iniciação e propagação da trinca.",
+      "elementos": [
+        {"sigla": "smax", "nome": "Tensão Máxima", "unidade": "MPa", "valor": 200},
+        {"sigla": "smin", "nome": "Tensão Mínima", "unidade": "MPa", "valor": 50}
+      ],
+      "calculo": "(params) => Math.abs(params.smax - params.smin) / 2",
+      "eixoX": "smax",
+      "labelY": "Tensão Alternada (MPa)"
+    },
+    {
+      "id": "limite_fadiga_base",
+      "titulo": "Limite de Resistência à Fadiga (Se')",
+      "categoria": "Fadiga",
+      "equacao": "S_e' = 0,5 \\cdot S_{ut}",
+      "resumo": "Estimativa base do limite de fadiga para aços com Sut < 1400 MPa em corpos de prova polidos.",
+      "elementos": [
+        {"sigla": "Sut", "nome": "Resist. Tração", "unidade": "MPa", "valor": 600}
+      ],
+      "calculo": "(params) => 0.5 * params.Sut",
+      "eixoX": "Sut",
+      "labelY": "Se' (MPa)"
+    },
+    {
+      "id": "equacao_marin",
+      "titulo": "Limite de Endurância Real (Se)",
+      "categoria": "Fadiga",
+      "equacao": "S_e = k_a \\cdot k_b \\cdot k_c \\cdot k_d \\cdot k_e \\cdot S_e'",
+      "resumo": "Aplica os fatores de modificação de Marin para ajustar o limite de fadiga às condições reais da peça.",
+      "elementos": [
+        {"sigla": "ka", "nome": "Fator Superfície", "unidade": "", "valor": 0.8},
+        {"sigla": "kb", "nome": "Fator Tamanho", "unidade": "", "valor": 0.9},
+        {"sigla": "kc", "nome": "Fator Carga", "unidade": "", "valor": 1.0},
+        {"sigla": "kd", "nome": "Fator Temp.", "unidade": "", "valor": 1.0},
+        {"sigla": "ke", "nome": "Fator Confiab.", "unidade": "", "valor": 0.897},
+        {"sigla": "Sep", "nome": "Se' (Base)", "unidade": "MPa", "valor": 300}
+      ],
+      "calculo": "(params) => params.ka * params.kb * params.kc * params.kd * params.ke * params.Sep",
+      "eixoX": "ka",
+      "labelY": "Se Corrigido (MPa)"
+    },
+    {
+      "id": "fator_concentracao_fadiga",
+      "titulo": "Fator de Entalhe (Kf)",
+      "categoria": "Fadiga",
+      "equacao": "K_f = 1 + q(K_t - 1)",
+      "resumo": "Reduz a resistência à fadiga devido a descontinuidades geométricas e sensibilidade do material.",
+      "elementos": [
+        {"sigla": "q", "nome": "Sensib. Entalhe", "unidade": "", "valor": 0.8},
+        {"sigla": "kt", "nome": "Fator Geométrico", "unidade": "", "valor": 2.5}
+      ],
+      "calculo": "(params) => 1 + params.q * (params.kt - 1)",
+      "eixoX": "kt",
+      "labelY": "Fator Kf"
+    },
+    {
+      "id": "criterio_goodman",
+      "titulo": "Critério de Goodman Modificado",
+      "categoria": "Fadiga",
+      "equacao": "\\frac{\\sigma_a}{S_e} + \\frac{\\sigma_m}{S_{ut}} = \\frac{1}{n}",
+      "resumo": "Critério para prever a falha por fadiga sob tensões médias de tração.",
+      "elementos": [
+        {"sigla": "sa", "nome": "Tensão Alt.", "unidade": "MPa", "valor": 100},
+        {"sigla": "sm", "nome": "Tensão Média", "unidade": "MPa", "valor": 50},
+        {"sigla": "Se", "nome": "Limite Fadiga", "unidade": "MPa", "valor": 250},
+        {"sigla": "Sut", "nome": "Resist. Tração", "unidade": "MPa", "valor": 600}
+      ],
+      "calculo": "(params) => 1 / ((params.sa / params.Se) + (params.sm / params.Sut))",
+      "eixoX": "sa",
+      "labelY": "Fator de Segurança n"
+    },
+    {
+      "id": "criterio_soderberg",
+      "titulo": "Critério de Soderberg",
+      "categoria": "Fadiga",
+      "equacao": "\\frac{\\sigma_a}{S_e} + \\frac{\\sigma_m}{S_y} = \\frac{1}{n}",
+      "resumo": "Critério conservador que evita o escoamento plástico em qualquer ponto do ciclo.",
+      "elementos": [
+        {"sigla": "sa", "nome": "Tensão Alt.", "unidade": "MPa", "valor": 100},
+        {"sigla": "sm", "nome": "Tensão Média", "unidade": "MPa", "valor": 50},
+        {"sigla": "Se", "nome": "Limite Fadiga", "unidade": "MPa", "valor": 250},
+        {"sigla": "Sy", "nome": "Escoamento", "unidade": "MPa", "valor": 400}
+      ],
+      "calculo": "(params) => 1 / ((params.sa / params.Se) + (params.sm / params.Sy))",
+      "eixoX": "sa",
+      "labelY": "Fator de Segurança n"
+    },
+    {
+      "id": "vida_finita_basquin",
+      "titulo": "Vida Finita (Equação de Basquin)",
+      "categoria": "Fadiga",
+      "equacao": "S_f = a \\cdot N^b",
+      "resumo": "Calcula a resistência à fadiga para um número específico de ciclos em regime de vida finita.",
+      "elementos": [
+        {"sigla": "N", "nome": "Nº de Ciclos", "unidade": "Ciclos", "valor": 100000},
+        {"sigla": "a", "nome": "Coeficiente a", "unidade": "", "valor": 900},
+        {"sigla": "b", "nome": "Expoente b", "unidade": "", "valor": -0.08}
+      ],
+      "calculo": "(params) => params.a * Math.pow(params.N, params.b)",
+      "eixoX": "N",
+      "labelY": "Resistência Sf (MPa)"
+    },
+    {
+      "id": "regra_miner",
+      "titulo": "Dano Acumulado (Regra de Miner)",
+      "categoria": "Fadiga",
+      "equacao": "D = \\sum \\frac{n_i}{N_i}",
+      "resumo": "Estima o dano total acumulado sob carregamentos de amplitudes variáveis. A falha ocorre quando D = 1.",
+      "elementos": [
+        {"sigla": "ni", "nome": "Ciclos Aplicados", "unidade": "", "valor": 50000},
+        {"sigla": "Ni", "nome": "Vida Total Nível i", "unidade": "", "valor": 200000}
+      ],
+      "calculo": "(params) => params.ni / params.Ni",
+      "eixoX": "ni",
+      "labelY": "Dano D (Fração)"
+    },
+    {
+      "id": "lei_paris",
+      "titulo": "Propagação de Trinca (Lei de Paris)",
+      "categoria": "Fadiga",
+      "equacao": "\\frac{da}{dN} = C(\\Delta K)^m",
+      "resumo": "Relaciona a taxa de crescimento de uma trinca com a variação do fator de intensidade de tensão.",
+      "elementos": [
+        {"sigla": "C", "nome": "Constante C", "unidade": "", "valor": 1.5e-11},
+        {"sigla": "dK", "nome": "Delta K", "unidade": "MPa.m^0.5", "valor": 30},
+        {"sigla": "m", "nome": "Expoente m", "unidade": "", "valor": 3.0}
+      ],
+      "calculo": "(params) => params.C * Math.pow(params.dK, params.m)",
+      "eixoX": "dK",
+      "labelY": "da/dN (m/ciclo)"
+    },
+    {
+      "id": "resistencia_tracao_escoamento",
+      "titulo": "Tração: Escoamento da Seção Bruta",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "N_{t,Rd} = \\frac{A_g \\cdot f_y}{\\gamma_{a1}}",
+      "resumo": "Verifica a capacidade da barra de resistir ao alongamento plástico excessivo.",
+      "elementos": [
+        {"sigla": "Ag", "nome": "Área Bruta", "unidade": "cm²", "valor": 10},
+        {"sigla": "fy", "nome": "Tensão Escoamento", "unidade": "kN/cm²", "valor": 25},
+        {"sigla": "ga1", "nome": "Coef. Segurança", "unidade": "", "valor": 1.10}
+      ],
+      "calculo": "(params) => (params.Ag * params.fy) / params.ga1",
+      "eixoX": "Ag",
+      "labelY": "Resistência Nt,Rd (kN)"
+    },
+    {
+      "id": "resistencia_tracao_ruptura",
+      "titulo": "Tração: Ruptura da Seção Líquida",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "N_{t,Rd} = \\frac{A_e \\cdot f_u}{\\gamma_{a2}}",
+      "resumo": "Verifica a falha por quebra na seção que contém furos de parafusos.",
+      "elementos": [
+        {"sigla": "Ae", "nome": "Área Líquida Efetiva", "unidade": "cm²", "valor": 8.5},
+        {"sigla": "fu", "nome": "Tensão Ruptura", "unidade": "kN/cm²", "valor": 40},
+        {"sigla": "ga2", "nome": "Coef. Segurança", "unidade": "", "valor": 1.35}
+      ],
+      "calculo": "(params) => (params.Ae * params.fu) / params.ga2",
+      "eixoX": "Ae",
+      "labelY": "Resistência Nt,Rd (kN)"
+    },
+    {
+      "id": "indice_esbeltez",
+      "titulo": "Índice de Esbeltez (λ)",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "\\lambda = \\frac{K \\cdot L}{r}",
+      "resumo": "Mede a propensão da barra a dobrar lateralmente sob compressão. Recomendado λ ≤ 200.",
+      "elementos": [
+        {"sigla": "K", "nome": "Fator C. Efetivo", "unidade": "", "valor": 1.0},
+        {"sigla": "L", "nome": "Comprimento Real", "unidade": "cm", "valor": 300},
+        {"sigla": "r", "nome": "Raio de Giração", "unidade": "cm", "valor": 2.5}
+      ],
+      "calculo": "(params) => (params.K * params.L) / params.r",
+      "eixoX": "L",
+      "labelY": "Esbeltez λ"
+    },
+    {
+      "id": "resistencia_compressao",
+      "titulo": "Resistência à Compressão Axial",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "N_{c,Rd} = \\frac{\\chi \\cdot Q \\cdot A_g \\cdot f_y}{\\gamma_{a1}}",
+      "resumo": "Considera a perda de estabilidade global (flambagem) da barra.",
+      "elementos": [
+        {"sigla": "chi", "nome": "Fator Red. Flambagem", "unidade": "", "valor": 0.85},
+        {"sigla": "Q", "nome": "Fator Flamb. Local", "unidade": "", "valor": 1.0},
+        {"sigla": "Ag", "nome": "Área Bruta", "unidade": "cm²", "valor": 15},
+        {"sigla": "fy", "nome": "Tensão Escoamento", "unidade": "kN/cm²", "valor": 25},
+        {"sigla": "ga1", "nome": "Coef. Segurança", "unidade": "", "valor": 1.10}
+      ],
+      "calculo": "(params) => (params.chi * params.Q * params.Ag * params.fy) / params.ga1",
+      "eixoX": "chi",
+      "labelY": "Resistência Nc,Rd (kN)"
+    },
+    {
+      "id": "momento_fletor_plastico",
+      "titulo": "Momento Fletor Resistente (Plastificação)",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "M_{pl,Rd} = \\frac{Z \\cdot f_y}{\\gamma_{a1}}",
+      "resumo": "Momento em que toda a seção transversal da viga atinge a plastificação.",
+      "elementos": [
+        {"sigla": "Z", "nome": "Módulo Plástico", "unidade": "cm³", "valor": 250},
+        {"sigla": "fy", "nome": "Tensão Escoamento", "unidade": "kN/cm²", "valor": 25},
+        {"sigla": "ga1", "nome": "Coef. Segurança", "unidade": "", "valor": 1.10}
+      ],
+      "calculo": "(params) => (params.Z * params.fy) / params.ga1",
+      "eixoX": "Z",
+      "labelY": "Momento Mpl,Rd (kN.cm)"
+    },
+    {
+      "id": "resistencia_cisalhamento_viga",
+      "titulo": "Resistência ao Cisalhamento (Viga)",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "V_{Rd} = \\frac{0,60 \\cdot A_w \\cdot f_y}{\\gamma_{a1}}",
+      "resumo": "Capacidade da alma de uma viga I ou U de resistir aos esforços cortantes.",
+      "elementos": [
+        {"sigla": "Aw", "nome": "Área da Alma (d*tw)", "unidade": "cm²", "valor": 12},
+        {"sigla": "fy", "nome": "Tensão Escoamento", "unidade": "kN/cm²", "valor": 25},
+        {"sigla": "ga1", "nome": "Coef. Segurança", "unidade": "", "valor": 1.10}
+      ],
+      "calculo": "(params) => (0.6 * params.Aw * params.fy) / params.ga1",
+      "eixoX": "Aw",
+      "labelY": "Cisalhamento VRd (kN)"
+    },
+    {
+      "id": "cisalhamento_parafuso",
+      "titulo": "Resistência do Parafuso (Cisalhamento)",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "F_{v,Rd} = \\frac{0,40 \\cdot A_b \\cdot f_{ub}}{\\gamma_{a2}}",
+      "resumo": "Capacidade do parafuso de resistir ao corte transversal (rosca no plano de corte).",
+      "elementos": [
+        {"sigla": "Ab", "nome": "Área do Parafuso", "unidade": "cm²", "valor": 2.01},
+        {"sigla": "fub", "nome": "Tensão Ruptura Paraf.", "unidade": "kN/cm²", "valor": 82.5},
+        {"sigla": "ga2", "nome": "Coef. Segurança", "unidade": "", "valor": 1.35}
+      ],
+      "calculo": "(params) => (0.4 * params.Ab * params.fub) / params.ga2",
+      "eixoX": "Ab",
+      "labelY": "Resistência Fv,Rd (kN)"
+    },
+    {
+      "id": "resistencia_solda_filete",
+      "titulo": "Resistência da Solda de Filete",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "F_{w,Rd} = \\frac{0,60 \\cdot f_w \\cdot A_w}{\\gamma_{a2}}",
+      "resumo": "Calcula a carga máxima por centímetro que um cordão de solda pode suportar.",
+      "elementos": [
+        {"sigla": "fw", "nome": "Tensão Ruptura Solda", "unidade": "kN/cm²", "valor": 48.5},
+        {"sigla": "Aw", "nome": "Área da Garganta", "unidade": "cm²", "valor": 0.5},
+        {"sigla": "ga2", "nome": "Coef. Segurança", "unidade": "", "valor": 1.35}
+      ],
+      "calculo": "(params) => (0.6 * params.fw * params.Aw) / params.ga2",
+      "eixoX": "Aw",
+      "labelY": "Resistência Fw,Rd (kN)"
+    },
+    {
+      "id": "flecha_maxima_viga",
+      "titulo": "Flecha Máxima Permitida",
+      "categoria": "Estruturas Metálicas",
+      "equacao": "\\delta_{max} = \\frac{L}{350}",
+      "resumo": "Critério de serviço para evitar deformações visíveis excessivas em vigas de piso.",
+      "elementos": [
+        {"sigla": "L", "nome": "Vão da Viga", "unidade": "cm", "valor": 600}
+      ],
+      "calculo": "(params) => params.L / 350",
+      "eixoX": "L",
+      "labelY": "Flecha Limite (cm)"
+    },
+    {
+      "id": "quantizacao_carga",
+      "titulo": "Quantização da Carga Elétrica",
+      "categoria": "Eletricidade",
+      "equacao": "Q = n \\cdot e",
+      "resumo": "Determina a carga total de um corpo baseada no número de elétrons em falta ou excesso.",
+      "elementos": [
+        {"sigla": "n", "nome": "Nº de Elétrons", "unidade": "", "valor": 1e10},
+        {"sigla": "e", "nome": "Carga Elementar", "unidade": "C", "valor": 1.6e-19}
+      ],
+      "calculo": "(params) => params.n * params.e",
+      "eixoX": "n",
+      "labelY": "Carga Q (C)"
+    },
+    {
+      "id": "lei_coulomb",
+      "titulo": "Lei de Coulomb",
+      "categoria": "Eletricidade",
+      "equacao": "F = k \\cdot \\frac{|Q_1 \\cdot Q_2|}{d^2}",
+      "resumo": "Calcula a força de atração ou repulsão entre duas cargas puntiformes.",
+      "elementos": [
+        {"sigla": "k", "nome": "Constante k", "unidade": "N.m²/C²", "valor": 9e9},
+        {"sigla": "Q1", "nome": "Carga 1", "unidade": "C", "valor": 1e-6},
+        {"sigla": "Q2", "nome": "Carga 2", "unidade": "C", "valor": 1e-6},
+        {"sigla": "d", "nome": "Distância", "unidade": "m", "valor": 0.1}
+      ],
+      "calculo": "(params) => params.k * (Math.abs(params.Q1 * params.Q2) / Math.pow(params.d, 2))",
+      "eixoX": "d",
+      "labelY": "Força F (N)"
+    },
+    {
+      "id": "lei_ohm_1",
+      "titulo": "Primeira Lei de Ohm",
+      "categoria": "Eletricidade",
+      "equacao": "U = R \\cdot i",
+      "resumo": "Relaciona a diferença de potencial, resistência e intensidade da corrente elétrica.",
+      "elementos": [
+        {"sigla": "R", "nome": "Resistência", "unidade": "Ω", "valor": 10},
+        {"sigla": "i", "nome": "Corrente", "unidade": "A", "valor": 2}
+      ],
+      "calculo": "(params) => params.R * params.i",
+      "eixoX": "i",
+      "labelY": "Tensão U (V)"
+    },
+    {
+      "id": "lei_ohm_2",
+      "titulo": "Segunda Lei de Ohm",
+      "categoria": "Eletricidade",
+      "equacao": "R = \\rho \\cdot \\frac{L}{A}",
+      "resumo": "Calcula a resistência de um condutor baseada em sua geometria e material.",
+      "elementos": [
+        {"sigla": "rho", "nome": "Resistividade", "unidade": "Ω.m", "valor": 1.72e-8},
+        {"sigla": "L", "nome": "Comprimento", "unidade": "m", "valor": 100},
+        {"sigla": "A", "nome": "Área da Seção", "unidade": "m²", "valor": 0.0000025}
+      ],
+      "calculo": "(params) => (params.rho * params.L) / params.A",
+      "eixoX": "L",
+      "labelY": "Resistência R (Ω)"
+    },
+    {
+      "id": "potencia_eletrica",
+      "titulo": "Potência Elétrica",
+      "categoria": "Eletricidade",
+      "equacao": "P = U \\cdot i",
+      "resumo": "Taxa de consumo ou geração de energia elétrica por unidade de tempo.",
+      "elementos": [
+        {"sigla": "U", "nome": "Tensão", "unidade": "V", "valor": 220},
+        {"sigla": "i", "nome": "Corrente", "unidade": "A", "valor": 10}
+      ],
+      "calculo": "(params) => params.U * params.i",
+      "eixoX": "i",
+      "labelY": "Potência P (W)"
+    },
+    {
+      "id": "lei_joule",
+      "titulo": "Efeito Joule",
+      "categoria": "Eletricidade",
+      "equacao": "Q = R \\cdot i^2 \\cdot t",
+      "resumo": "Energia elétrica dissipada em forma de calor em um resistor.",
+      "elementos": [
+        {"sigla": "R", "nome": "Resistência", "unidade": "Ω", "valor": 10},
+        {"sigla": "i", "nome": "Corrente", "unidade": "A", "valor": 5},
+        {"sigla": "t", "nome": "Tempo", "unidade": "s", "valor": 60}
+      ],
+      "calculo": "(params) => params.R * Math.pow(params.i, 2) * params.t",
+      "eixoX": "i",
+      "labelY": "Energia Q (J)"
+    },
+    {
+      "id": "capacitancia",
+      "titulo": "Capacitância",
+      "categoria": "Eletricidade",
+      "equacao": "C = \\frac{Q}{U}",
+      "resumo": "Capacidade de um condutor de armazenar carga elétrica para uma dada ddp.",
+      "elementos": [
+        {"sigla": "Q", "nome": "Carga", "unidade": "C", "valor": 0.001},
+        {"sigla": "U", "nome": "Tensão", "unidade": "V", "valor": 12}
+      ],
+      "calculo": "(params) => params.Q / params.U",
+      "eixoX": "U",
+      "labelY": "Capacitância C (F)"
+    },
+    {
+      "id": "associacao_resistores_serie",
+      "titulo": "Resistência Equivalente (Série)",
+      "categoria": "Eletricidade",
+      "equacao": "R_{eq} = R_1 + R_2 + ...",
+      "resumo": "Soma das resistências em um circuito onde a corrente é a mesma em todos os componentes.",
+      "elementos": [
+        {"sigla": "r1", "nome": "Resistor 1", "unidade": "Ω", "valor": 100},
+        {"sigla": "r2", "nome": "Resistor 2", "unidade": "Ω", "valor": 220}
+      ],
+      "calculo": "(params) => params.r1 + params.r2",
+      "eixoX": "r1",
+      "labelY": "Req (Ω)"
+    },
+    {
+      "id": "fluxo_magnetico",
+      "titulo": "Fluxo Magnético",
+      "categoria": "Eletricidade",
+      "equacao": "\\Phi = B \\cdot A \\cdot \\cos(\\theta)",
+      "resumo": "Quantidade de linhas de campo magnético que atravessam uma superfície.",
+      "elementos": [
+        {"sigla": "B", "nome": "Campo Magnético", "unidade": "T", "valor": 0.5},
+        {"sigla": "A", "nome": "Área", "unidade": "m²", "valor": 0.01},
+        {"sigla": "theta", "nome": "Ângulo (rad)", "unidade": "rad", "valor": 0}
+      ],
+      "calculo": "(params) => params.B * params.A * Math.cos(params.theta)",
+      "eixoX": "B",
+      "labelY": "Fluxo Φ (Wb)"
+    },
+    {
+      "id": "lei_faraday_lenz",
+      "titulo": "Lei de Faraday-Lenz (Indução)",
+      "categoria": "Eletricidade",
+      "equacao": "\\epsilon = -\\frac{\\Delta \\Phi}{\\Delta t}",
+      "resumo": "Explica como uma variação no fluxo magnético induz uma tensão elétrica (fem).",
+      "elementos": [
+        {"sigla": "dPhi", "nome": "Var. Fluxo", "unidade": "Wb", "valor": 0.2},
+        {"sigla": "dt", "nome": "Tempo", "unidade": "s", "valor": 0.1}
+      ],
+      "calculo": "(params) => -params.dPhi / params.dt",
+      "eixoX": "dt",
+      "labelY": "Tensão Induzida ε (V)"
+    },
+    {
+      "id": "transformador_ideal",
+      "titulo": "Transformador Ideal",
+      "categoria": "Eletricidade",
+      "equacao": "V_s = V_p \\cdot \\frac{N_s}{N_p}",
+      "resumo": "Relação de tensões entre o primário e o secundário baseada no número de espiras.",
+      "elementos": [
+        {"sigla": "Vp", "nome": "Tensão Primário", "unidade": "V", "valor": 220},
+        {"sigla": "Np", "nome": "Espiras Primário", "unidade": "", "valor": 1000},
+        {"sigla": "Ns", "nome": "Espiras Secundário", "unidade": "", "valor": 500}
+      ],
+      "calculo": "(params) => (params.Vp * params.Ns) / params.Np",
+      "eixoX": "Ns",
+      "labelY": "Tensão Secundária Vs (V)"
+    },
+    {
+      "id": "torque_parafuso_potencia",
+      "titulo": "Torque em Parafusos de Potência",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "T_r = \\frac{F \\cdot d_m}{2} \\left( \\frac{l + \\pi \\mu d_m}{\\pi d_m - \\mu l} \\right)",
+      "resumo": "Torque necessário para elevar uma carga axial vencendo o atrito na rosca.",
+      "elementos": [
+        {"sigla": "F", "nome": "Carga Axial", "unidade": "N", "valor": 5000},
+        {"sigla": "dm", "nome": "Diâmetro Médio", "unidade": "mm", "valor": 20},
+        {"sigla": "l", "nome": "Avanço (Lead)", "unidade": "mm", "valor": 4},
+        {"sigla": "mu", "nome": "Coef. Atrito", "unidade": "", "valor": 0.15}
+      ],
+      "calculo": "(params) => (params.F * params.dm / 2) * ((params.l + Math.PI * params.mu * params.dm) / (Math.PI * params.dm - params.mu * params.l))",
+      "eixoX": "F",
+      "labelY": "Torque Tr (N.mm)"
+    },
+    {
+      "id": "torque_aperto_parafuso",
+      "titulo": "Torque de Aperto (Fixação)",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "T_i = K \\cdot F_i \\cdot d",
+      "resumo": "Estimativa do torque necessário para atingir uma determinada pré-carga inicial no parafuso.",
+      "elementos": [
+        {"sigla": "K", "nome": "Fator de Torque", "unidade": "", "valor": 0.2},
+        {"sigla": "Fi", "nome": "Pré-carga", "unidade": "N", "valor": 12000},
+        {"sigla": "d", "nome": "Diâmetro Nominal", "unidade": "mm", "valor": 12}
+      ],
+      "calculo": "(params) => params.K * params.Fi * params.d",
+      "eixoX": "Fi",
+      "labelY": "Torque Ti (N.mm)"
+    },
+    {
+      "id": "tensao_mola_helicoidal",
+      "titulo": "Tensão em Molas Helicoidais",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "\\tau = K_s \\left( \\frac{8 F D}{\\pi d^3} \\right)",
+      "resumo": "Tensão de cisalhamento máxima no arame da mola, considerando o efeito de curvatura.",
+      "elementos": [
+        {"sigla": "Ks", "nome": "Fator de Wahl", "unidade": "", "valor": 1.1},
+        {"sigla": "F", "nome": "Força", "unidade": "N", "valor": 200},
+        {"sigla": "D", "nome": "Diâmetro Médio", "unidade": "mm", "valor": 30},
+        {"sigla": "d", "nome": "Diâmetro Arame", "unidade": "mm", "valor": 4}
+      ],
+      "calculo": "(params) => params.Ks * (8 * params.F * params.D) / (Math.PI * Math.pow(params.d, 3))",
+      "eixoX": "F",
+      "labelY": "Tensão τ (MPa)"
+    },
+    {
+      "id": "constante_mola",
+      "titulo": "Constante de Rigidez da Mola (k)",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "k = \\frac{d^4 G}{8 D^3 N_a}",
+      "resumo": "Relaciona a força aplicada com a deflexão elástica da mola.",
+      "elementos": [
+        {"sigla": "d", "nome": "Diâmetro Arame", "unidade": "mm", "valor": 4},
+        {"sigla": "G", "nome": "Mód. Cisalhamento", "unidade": "MPa", "valor": 79000},
+        {"sigla": "D", "nome": "Diâmetro Médio", "unidade": "mm", "valor": 30},
+        {"sigla": "Na", "nome": "Espiras Ativas", "unidade": "", "valor": 10}
+      ],
+      "calculo": "(params) => (Math.pow(params.d, 4) * params.G) / (8 * Math.pow(params.D, 3) * params.Na)",
+      "eixoX": "d",
+      "labelY": "Rigidez k (N/mm)"
+    },
+    {
+      "id": "vida_rolamento",
+      "titulo": "Vida Nominal de Rolamentos (L10)",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "L_{10} = (C / P)^a",
+      "resumo": "Estimativa de vida em milhões de revoluções que 90% dos rolamentos atingirão.",
+      "elementos": [
+        {"sigla": "C", "nome": "Capac. Dinâmica", "unidade": "N", "valor": 25000},
+        {"sigla": "P", "nome": "Carga Equivalente", "unidade": "N", "valor": 5000},
+        {"sigla": "a", "nome": "Exp (Esfera=3)", "unidade": "", "valor": 3}
+      ],
+      "calculo": "(params) => Math.pow(params.C / params.P, params.a)",
+      "eixoX": "P",
+      "labelY": "Vida (10^6 rev)"
+    },
+    {
+      "id": "largura_correia_v",
+      "titulo": "Capacidade de Potência (Correias)",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "H_{adm} = H_{tab} \\cdot K_1 \\cdot K_2",
+      "resumo": "Ajusta a potência de catálogo pelos fatores de arco de contato e comprimento.",
+      "elementos": [
+        {"sigla": "Htab", "nome": "Potência Tabela", "unidade": "cv", "valor": 5},
+        {"sigla": "K1", "nome": "Fator Ângulo", "unidade": "", "valor": 0.95},
+        {"sigla": "K2", "nome": "Fator Comprim.", "unidade": "", "valor": 1.0}
+      ],
+      "calculo": "(params) => params.Htab * params.K1 * params.K2",
+      "eixoX": "K1",
+      "labelY": "Potência Adm (cv)"
+    },
+    {
+      "id": "diametro_eixo_asme",
+      "titulo": "Diâmetro de Eixo (Critério ASME)",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "d = [ \\frac{16}{\\pi \\tau_{adm}} \\sqrt{(K_b M)^2 + (K_t T)^2} ]^{1/3}",
+      "resumo": "Dimensionamento combinado para resistir à flexão e torção sob fadiga.",
+      "elementos": [
+        {"sigla": "tadm", "nome": "τ admissível", "unidade": "MPa", "valor": 50},
+        {"sigla": "M", "nome": "Momento Fletor", "unidade": "N.mm", "valor": 150000},
+        {"sigla": "T", "nome": "Torque", "unidade": "N.mm", "valor": 200000},
+        {"sigla": "Kb", "nome": "Fator Choque M", "unidade": "", "valor": 1.5},
+        {"sigla": "Kt", "nome": "Fator Choque T", "unidade": "", "valor": 1.0}
+      ],
+      "calculo": "(params) => Math.pow((16 / (Math.PI * params.tadm)) * Math.sqrt(Math.pow(params.Kb * params.M, 2) + Math.pow(params.Kt * params.T, 2)), 1/3)",
+      "eixoX": "T",
+      "labelY": "Diâmetro d (mm)"
+    },
+    {
+      "id": "torque_embreagem_desgaste",
+      "titulo": "Torque Embreagem (Desgaste Uniforme)",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "T = \\frac{1}{4} \\mu F (D + d)",
+      "resumo": "Modelo conservador para embreagens assentadas (peças usadas).",
+      "elementos": [
+        {"sigla": "mu", "nome": "Coef. Atrito", "unidade": "", "valor": 0.3},
+        {"sigla": "F", "nome": "Força Axial", "unidade": "N", "valor": 1500},
+        {"sigla": "D", "nome": "Diâmetro Externo", "unidade": "mm", "valor": 200},
+        {"sigla": "d", "nome": "Diâmetro Interno", "unidade": "mm", "valor": 120}
+      ],
+      "calculo": "(params) => 0.25 * params.mu * params.F * (params.D + params.d)",
+      "eixoX": "F",
+      "labelY": "Torque T (N.mm)"
+    },
+    {
+      "id": "cisalhamento_chaveta",
+      "titulo": "Tensão na Chaveta (Cisalhamento)",
+      "categoria": "Elementos de Máquinas",
+      "equacao": "\\tau = \\frac{2 T}{d \\cdot w \\cdot L}",
+      "resumo": "Verifica se a chaveta suportará o torque sem sofrer corte transversal.",
+      "elementos": [
+        {"sigla": "T", "nome": "Torque", "unidade": "N.mm", "valor": 100000},
+        {"sigla": "d", "nome": "Diâmetro Eixo", "unidade": "mm", "valor": 40},
+        {"sigla": "w", "nome": "Largura Chaveta", "unidade": "mm", "valor": 10},
+        {"sigla": "L", "nome": "Comprim. Útil", "unidade": "mm", "valor": 30}
+      ],
+      "calculo": "(params) => (2 * params.T) / (params.d * params.w * params.L)",
+      "eixoX": "T",
+      "labelY": "Tensão τ (MPa)"
+    },
+    {
+      "id": "lei_hopkinson",
+      "titulo": "Lei de Hopkinson (Circuitos Magnéticos)",
+      "categoria": "Conversão Eletromecânica",
+      "equacao": "\\mathcal{F} = \\phi \\cdot \\mathcal{R}",
+      "resumo": "Analoga à Lei de Ohm, relaciona a Força Magnetomotriz (FMM) com o fluxo e a relutância do núcleo.",
+      "elementos": [
+        {"sigla": "phi", "nome": "Fluxo Magnético", "unidade": "Wb", "valor": 0.001},
+        {"sigla": "R", "nome": "Relutância", "unidade": "At/Wb", "valor": 500000}
+      ],
+      "calculo": "(params) => params.phi * params.R",
+      "eixoX": "phi",
+      "labelY": "FMM (At)"
+    },
+    {
+      "id": "relutancia_magnetica",
+      "titulo": "Relutância Magnética",
+      "categoria": "Conversão Eletromecânica",
+      "equacao": "\\mathcal{R} = \\frac{l}{\\mu \\cdot A}",
+      "resumo": "Oposição do material à passagem do fluxo magnético. Depende da permeabilidade e geometria.",
+      "elementos": [
+        {"sigla": "l", "nome": "Comprimento Núcleo", "unidade": "m", "valor": 0.5},
+        {"sigla": "mu", "nome": "Permeabilidade (μ)", "unidade": "Wb/A.m", "valor": 0.002},
+        {"sigla": "A", "nome": "Área da Seção", "unidade": "m²", "valor": 0.001}
+      ],
+      "calculo": "(params) => params.l / (params.mu * params.A)",
+      "eixoX": "mu",
+      "labelY": "Relutância (At/Wb)"
+    },
+    {
+      "id": "forca_lorentz",
+      "titulo": "Força de Lorentz (Motor)",
+      "categoria": "Conversão Eletromecânica",
+      "equacao": "F = B \\cdot L \\cdot i \\cdot \\sin(\\theta)",
+      "resumo": "Força exercida em um condutor percorrido por corrente imerso em um campo magnético.",
+      "elementos": [
+        {"sigla": "B", "nome": "Densidade Fluxo", "unidade": "T", "valor": 1.2},
+        {"sigla": "L", "nome": "Comprim. Condutor", "unidade": "m", "valor": 0.3},
+        {"sigla": "i", "nome": "Corrente", "unidade": "A", "valor": 10},
+        {"sigla": "theta", "nome": "Ângulo (rad)", "unidade": "rad", "valor": 1.57}
+      ],
+      "calculo": "(params) => params.B * params.L * params.i * Math.sin(params.theta)",
+      "eixoX": "i",
+      "labelY": "Força F (N)"
+    },
+    {
+      "id": "torque_induzido",
+      "titulo": "Torque Induzido (Máquinas)",
+      "categoria": "Conversão Eletromecânica",
+      "equacao": "T_{ind} = k \\cdot \\phi \\cdot i_a",
+      "resumo": "Torque produzido pela interação entre o fluxo do estator e a corrente do rotor.",
+      "elementos": [
+        {"sigla": "k", "nome": "Constante Máquina", "unidade": "", "valor": 50},
+        {"sigla": "phi", "nome": "Fluxo Útil", "unidade": "Wb", "valor": 0.02},
+        {"sigla": "ia", "nome": "Corrente Armadura", "unidade": "A", "valor": 15}
+      ],
+      "calculo": "(params) => params.k * params.phi * params.ia",
+      "eixoX": "ia",
+      "labelY": "Torque (N.m)"
+    },
+    {
+      "id": "velocidade_sincrona",
+      "titulo": "Velocidade Síncrona (ns)",
+      "categoria": "Conversão Eletromecânica",
+      "equacao": "n_s = \\frac{120 \\cdot f}{P}",
+      "resumo": "Velocidade de rotação do campo magnético girante no estator.",
+      "elementos": [
+        {"sigla": "f", "nome": "Frequência", "unidade": "Hz", "valor": 60},
+        {"sigla": "P", "nome": "Nº de Polos", "unidade": "", "valor": 4}
+      ],
+      "calculo": "(params) => (120 * params.f) / params.P",
+      "eixoX": "P",
+      "labelY": "Velocidade ns (rpm)"
+    },
+    {
+      "id": "escorregamento_motor",
+      "titulo": "Escorregamento (s)",
+      "categoria": "Conversão Eletromecânica",
+      "equacao": "s = \\frac{n_s - n}{n_s}",
+      "resumo": "Diferença relativa entre a velocidade síncrona e a velocidade real do rotor em motores de indução.",
+      "elementos": [
+        {"sigla": "ns", "nome": "Veloc. Síncrona", "unidade": "rpm", "valor": 1800},
+        {"sigla": "n", "nome": "Veloc. Real", "unidade": "rpm", "valor": 1750}
+      ],
+      "calculo": "(params) => (params.ns - params.n) / params.ns",
+      "eixoX": "n",
+      "labelY": "Escorregamento (s)"
+    },
+    {
+      "id": "potencia_convertida_sincrona",
+      "titulo": "Potência Real Convertida (Síncrona)",
+      "categoria": "Conversão Eletromecânica",
+      "equacao": "P_{conv} = \\frac{3 \\cdot V_\\phi \\cdot E_a}{X_s} \\sin(\\delta)",
+      "resumo": "Potência convertida por um gerador síncrono em função do ângulo de carga (delta).",
+      "elementos": [
+        {"sigla": "Vp", "nome": "Tensão de Fase", "unidade": "V", "valor": 127},
+        {"sigla": "Ea", "nome": "Tensão Interna", "unidade": "V", "valor": 140},
+        {"sigla": "Xs", "nome": "Reatância Síncrona", "unidade": "Ω", "valor": 5},
+        {"sigla": "delta", "nome": "Ângulo Carga (rad)", "unidade": "rad", "valor": 0.5}
+      ],
+      "calculo": "(params) => (3 * params.Vp * params.Ea / params.Xs) * Math.sin(params.delta)",
+      "eixoX": "delta",
+      "labelY": "Potência P (W)"
+    },
+    {
+      "id": "impedancia_refletida",
+      "titulo": "Impedância Refletida (Transformador)",
+      "categoria": "Conversão Eletromecânica",
+      "equacao": "Z_p = a^2 \\cdot Z_s",
+      "resumo": "Impedância do secundário vista pelo primário através da relação de espiras.",
+      "elementos": [
+        {"sigla": "a", "nome": "Relação (Np/Ns)", "unidade": "", "valor": 10},
+        {"sigla": "Zs", "nome": "Impedância Sec.", "unidade": "Ω", "valor": 8}
+      ],
+      "calculo": "(params) => Math.pow(params.a, 2) * params.Zs",
+      "eixoX": "a",
+      "labelY": "Impedância Zp (Ω)"
+    },
+    {
+      "id": "funcao_transferencia_geral",
+      "titulo": "Função de Transferência (G(s))",
+      "categoria": "Controle e Automação",
+      "equacao": "G(s) = \\frac{Y(s)}{U(s)}",
+      "resumo": "Representa a relação dinâmica entre a saída e a entrada de um sistema no domínio de Laplace.",
+      "elementos": [
+        {"sigla": "Ys", "nome": "Saída Y(s)", "unidade": "", "valor": 1},
+        {"sigla": "Us", "nome": "Entrada U(s)", "unidade": "", "valor": 1}
+      ],
+      "calculo": "(params) => params.Ys / params.Us",
+      "eixoX": "Us",
+      "labelY": "Ganho G(s)"
+    },
+    {
+      "id": "malha_fechada_feedback",
+      "titulo": "Sistema em Malha Fechada",
+      "categoria": "Controle e Automação",
+      "equacao": "T(s) = \\frac{G(s)}{1 + G(s)H(s)}",
+      "resumo": "Calcula a função de transferência total considerando a realimentação (feedback).",
+      "elementos": [
+        {"sigla": "Gs", "nome": "Ganho Direto", "unidade": "", "valor": 10},
+        {"sigla": "Hs", "nome": "Ganho Realim.", "unidade": "", "valor": 1}
+      ],
+      "calculo": "(params) => params.Gs / (1 + params.Gs * params.Hs)",
+      "eixoX": "Gs",
+      "labelY": "Ganho Total T(s)"
+    },
+    {
+      "id": "controlador_pid_ideal",
+      "titulo": "Controlador PID (Paralelo)",
+      "categoria": "Controle e Automação",
+      "equacao": "C(s) = K_p + \\frac{K_i}{s} + K_d s",
+      "resumo": "Combina as ações Proporcional, Integral e Derivativa para minimizar o erro e melhorar a resposta.",
+      "elementos": [
+        {"sigla": "Kp", "nome": "Ganho Prop.", "unidade": "", "valor": 2.0},
+        {"sigla": "Ki", "nome": "Ganho Integral", "unidade": "", "valor": 0.5},
+        {"sigla": "Kd", "nome": "Ganho Deriv.", "unidade": "", "valor": 0.1},
+        {"sigla": "s", "nome": "Operador s", "unidade": "rad/s", "valor": 1.0}
+      ],
+      "calculo": "(params) => params.Kp + (params.Ki / params.s) + (params.Kd * params.s)",
+      "eixoX": "s",
+      "labelY": "Saída Controle C(s)"
+    },
+    {
+      "id": "tempo_subida_2ordem",
+      "titulo": "Tempo de Subida (tr)",
+      "categoria": "Controle e Automação",
+      "equacao": "t_r = \\frac{0,8 + 2,5\\zeta}{\\omega_n}",
+      "resumo": "Estimativa do tempo necessário para a resposta atingir a vizinhança do valor final.",
+      "elementos": [
+        {"sigla": "zeta", "nome": "Amortecimento (ζ)", "unidade": "", "valor": 0.5},
+        {"sigla": "wn", "nome": "Freq. Natural", "unidade": "rad/s", "valor": 10}
+      ],
+      "calculo": "(params) => (0.8 + 2.5 * params.zeta) / params.wn",
+      "eixoX": "zeta",
+      "labelY": "Tempo tr (s)"
+    },
+    {
+      "id": "overshoot_percentual",
+      "titulo": "Sobressinal (Overshoot %)",
+      "categoria": "Controle e Automação",
+      "equacao": "Mp = e^{ -\\frac{\\zeta \\pi}{\\sqrt{1-\\zeta^2}} } \\cdot 100",
+      "resumo": "O valor máximo de pico da resposta em relação ao valor de regime permanente.",
+      "elementos": [
+        {"sigla": "zeta", "nome": "Amortecimento (ζ)", "unidade": "", "valor": 0.6}
+      ],
+      "calculo": "(params) => Math.exp(-(params.zeta * Math.PI) / Math.sqrt(1 - Math.pow(params.zeta, 2))) * 100",
+      "eixoX": "zeta",
+      "labelY": "Overshoot (%)"
+    },
+    {
+      "id": "erro_estado_estacionario",
+      "titulo": "Erro de Estado Estacionário (Degrau)",
+      "categoria": "Controle e Automação",
+      "equacao": "e_{ss} = \\frac{1}{1 + K_p}",
+      "resumo": "Diferença entre a referência e a saída quando o tempo tende ao infinito para entrada degrau.",
+      "elementos": [
+        {"sigla": "Kp", "nome": "Constante Erro (lim G)", "unidade": "", "valor": 10}
+      ],
+      "calculo": "(params) => 1 / (1 + params.Kp)",
+      "eixoX": "Kp",
+      "labelY": "Erro ess"
+    },
+    {
+      "id": "tempo_acomodacao_2",
+      "titulo": "Tempo de Acomodação (ts - 2%)",
+      "categoria": "Controle e Automação",
+      "equacao": "t_s = \\frac{4}{\\zeta \\omega_n}",
+      "resumo": "Tempo necessário para que as oscilações entrem na faixa de ±2% do valor final.",
+      "elementos": [
+        {"sigla": "zeta", "nome": "Amortecimento (ζ)", "unidade": "", "valor": 0.7},
+        {"sigla": "wn", "nome": "Freq. Natural", "unidade": "rad/s", "valor": 5}
+      ],
+      "calculo": "(params) => 4 / (params.zeta * params.wn)",
+      "eixoX": "wn",
+      "labelY": "Tempo ts (s)"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#38bdf8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Formula Hub v3.0 - Solver Edition</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --panel-bg: #1e293b;
+            --sidebar-bg: #334155;
+            --accent: #38bdf8;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: #475569;
+            --solver-glow: rgba(56, 189, 248, 0.4);
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-dark); 
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #sidebar {
+            width: 320px;
+            background: var(--panel-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-container { padding: 20px; border-bottom: 1px solid var(--border); }
+        #search {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        #formula-list { overflow-y: auto; flex: 1; }
+        .formula-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .formula-item:hover { background: var(--sidebar-bg); }
+        .formula-item.active { border-left: 4px solid var(--accent); background: var(--sidebar-bg); }
+        .formula-item .cat { font-size: 10px; text-transform: uppercase; color: var(--accent); }
+        .formula-item .tit { display: block; font-weight: 600; margin-top: 4px; }
+
+        #main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .header { padding: 30px; border-bottom: 1px solid var(--border); }
+        .content-grid { 
+            display: grid; 
+            grid-template-columns: 420px 1fr; 
+            gap: 25px; 
+            padding: 30px;
+            flex: 1;
+        }
+
+        .panel { background: var(--panel-bg); border-radius: 12px; border: 1px solid var(--border); padding: 25px; }
+        
+        /* Inputs & Solver UI */
+        .input-row { margin-bottom: 20px; position: relative; }
+        label { display: block; font-size: 11px; color: var(--text-dim); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .input-group { display: flex; align-items: center; background: var(--bg-dark); border-radius: 6px; border: 1px solid var(--border); transition: 0.3s; }
+        .input-group:focus-within { border-color: var(--accent); box-shadow: 0 0 10px var(--solver-glow); }
+        
+        .sigla-box { padding: 10px; font-weight: bold; color: var(--accent); border-right: 1px solid var(--border); min-width: 45px; text-align: center; }
+        input { background: transparent; border: none; color: white; padding: 10px; width: 100%; font-size: 16px; outline: none; }
+        .unit { padding: 10px; color: var(--text-dim); font-size: 12px; border-left: 1px solid var(--border); }
+        
+        .btn-solver {
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            padding: 5px 10px;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+        .btn-solver:hover { color: var(--accent); transform: scale(1.2); }
+
+        .result-box { 
+            margin-top: 20px; 
+            padding: 20px; 
+            background: rgba(56, 189, 248, 0.05); 
+            border: 2px solid var(--accent); 
+            border-radius: 8px; 
+            text-align: center;
+        }
+        .result-val { font-size: 36px; font-weight: bold; color: var(--accent); display: block; }
+        
+        #math-display { font-size: 22px; margin: 15px 0; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px; border: 1px dashed var(--border); }
+        #chart-container { height: 450px; }
+
+        /* Estilo da Grade do Gráfico (Chart.js) */
+        canvas { filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.1)); }
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div class="search-container">
+            <input type="text" id="search" placeholder="🔍 Buscar fórmula técnica...">
+        </div>
+        <div id="formula-list"></div>
+    </aside>
+
+    <main id="main">
+        <div class="header">
+            <h1 id="view-titulo">Selecione uma disciplina</h1>
+            <div id="math-display"></div>
+            <p id="view-resumo" style="color: var(--text-dim); font-size: 14px; max-width: 800px;"></p>
+        </div>
+
+        <div class="content-grid">
+            <section class="panel">
+                <h3 style="margin-top:0; font-size: 14px; color: var(--accent);">CONFIGURAÇÃO DE PARÂMETROS</h3>
+                <div id="inputs-area"></div>
+                <div class="result-box">
+                    <label>RESULTADO CALCULADO</label>
+                    <span id="res-val" class="result-val">---</span>
+                </div>
+                <p style="font-size: 10px; color: var(--text-dim); margin-top: 15px; text-align: center;">
+                    Dica: Use 🎯 para inverter a variável e encontrar o valor necessário.
+                </p>
+            </section>
+
+            <section class="panel">
+                <h3 id="chart-title" style="margin-top:0; font-size: 14px; color: var(--accent); text-align: center;">ANÁLISE DE SENSIBILIDADE</h3>
+                <div id="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        let allFormulas = [];
+        let currentChart = null;
+        let selectedFormulaId = null;
+
+        async function init() {
+            try {
+                const res = await fetch('formulas.json');
+                const data = await res.json();
+                allFormulas = data.formulas;
+                renderList(allFormulas);
+            } catch (e) {
+                console.error(e);
+                alert("Erro: Rode o VS Code Live Server para carregar o formulas.json");
+            }
+        }
+
+        function renderList(list) {
+            const container = document.getElementById('formula-list');
+            container.innerHTML = list.map(f => `
+                <div class="formula-item" data-id="${f.id}" onclick="selectFormula('${f.id}')">
+                    <span class="cat">${f.categoria}</span>
+                    <span class="tit">${f.titulo}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectFormula(id) {
+            selectedFormulaId = id;
+            const formula = allFormulas.find(f => f.id === id);
+            
+            document.querySelectorAll('.formula-item').forEach(el => el.classList.remove('active'));
+            document.querySelector(`[data-id="${id}"]`).classList.add('active');
+
+            document.getElementById('view-titulo').innerText = formula.titulo;
+            document.getElementById('view-resumo').innerText = formula.resumo;
+            document.getElementById('chart-title').innerText = `TENDÊNCIA: ${formula.labelY || 'RESULTADO'}`;
+            
+            katex.render(formula.equacao, document.getElementById('math-display'), { throwOnError: false });
+
+            const inputArea = document.getElementById('inputs-area');
+            inputArea.innerHTML = formula.elementos.map(el => `
+                <div class="input-row">
+                    <label>${el.nome}</label>
+                    <div class="input-group">
+                        <div class="sigla-box">${el.sigla}</div>
+                        <input type="number" step="any" value="${el.valor}" 
+                               oninput="calculate()" data-sigla="${el.sigla}">
+                        <div class="unit">${el.unidade}</div>
+                        <button class="btn-solver" title="Resolver para este valor" 
+                                onclick="openSolver('${el.sigla}')">🎯</button>
+                    </div>
+                </div>
+            `).join('');
+
+            calculate();
+        }
+
+        function calculate() {
+            if (!selectedFormulaId) return;
+            const formula = allFormulas.find(f => f.id === selectedFormulaId);
+            const params = getParams();
+
+            try {
+                const getFn = new Function(`return ${formula.calculo}`);
+                const calcFn = getFn();
+                const result = calcFn(params);
+                
+                if (!isNaN(result)) {
+                    document.getElementById('res-val').innerText = result.toLocaleString('pt-BR', { maximumFractionDigits: 4 });
+                    updateChart(formula, params, calcFn);
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        function getParams() {
+            const params = {};
+            document.querySelectorAll('#inputs-area input').forEach(i => {
+                params[i.dataset.sigla] = parseFloat(i.value) || 0;
+            });
+            return params;
+        }
+
+        // --- LÓGICA DO SOLVER (INVERSÃO DE VARIÁVEIS) ---
+        function openSolver(siglaParaResolver) {
+            const targetValue = prompt(`Qual o valor desejado para o RESULTADO FINAL?`);
+            if (targetValue === null || targetValue === "") return;
+
+            const target = parseFloat(targetValue);
+            const formula = allFormulas.find(f => f.id === selectedFormulaId);
+            const getFn = new Function(`return ${formula.calculo}`);
+            const calcFn = getFn();
+
+            // Método da Bisseção Simplificado para busca de raízes
+            let low = -1e9, high = 1e9; // Faixa de busca ampla
+            let mid = 0;
+            let params = getParams();
+
+            // Tenta encontrar o valor ideal em 100 iterações
+            for (let i = 0; i < 100; i++) {
+                mid = (low + high) / 2;
+                params[siglaParaResolver] = mid;
+                let currentRes = calcFn(params);
+                
+                // Precisão de convergência
+                if (Math.abs(currentRes - target) < 0.00001) break;
+
+                // Lógica de direção (funciona para funções crescentes)
+                // Se a função for decrescente, o comportamento se ajusta
+                params[siglaParaResolver] = mid + 0.0001;
+                let testRes = calcFn(params);
+                
+                if (testRes > currentRes) { // Função Crescente
+                    if (currentRes < target) low = mid; else high = mid;
+                } else { // Função Decrescente
+                    if (currentRes < target) high = mid; else low = mid;
+                }
+            }
+
+            // Atualiza a UI com o valor encontrado
+            const inputField = document.querySelector(`input[data-sigla="${siglaParaResolver}"]`);
+            inputField.value = mid.toFixed(6);
+            calculate();
+            
+            alert(`Otimização Concluída!\nPara obter o resultado ${target}, a variável ${siglaParaResolver} deve ser aproximadamente ${mid.toFixed(4)}.`);
+        }
+
+        function updateChart(formula, params, calcFn) {
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            if (currentChart) currentChart.destroy();
+
+            const keys = Object.keys(params);
+            const varKey = formula.eixoX || keys[0];
+            const baseVal = params[varKey];
+            const unitX = formula.elementos.find(e => e.sigla === varKey)?.unidade || "";
+            
+            const labels = [];
+            const dataPoints = [];
+            const stepVal = baseVal === 0 ? 1 : Math.abs(baseVal);
+
+            for (let i = 0.5; i <= 1.5; i += 0.05) {
+                let p = {...params};
+                p[varKey] = stepVal * i;
+                labels.push((stepVal * i).toFixed(2));
+                dataPoints.push(calcFn(p));
+            }
+
+            currentChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: dataPoints,
+                        borderColor: '#38bdf8',
+                        borderWidth: 3,
+                        pointRadius: 0,
+                        backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { 
+                            title: { display: true, text: `${varKey} (${unitX})`, color: '#94a3b8' },
+                            grid: { color: 'rgba(71, 85, 105, 0.2)' },
+                            ticks: { color: '#64748b' }
+                        },
+                        y: { 
+                            grid: { color: 'rgba(71, 85, 105, 0.4)' },
+                            ticks: { color: '#64748b', callback: v => v.toLocaleString() }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.getElementById('search').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = allFormulas.filter(f => f.titulo.toLowerCase().includes(term) || f.categoria.toLowerCase().includes(term));
+            renderList(filtered);
+        });
+
+        init();
+    </script>
+</body>
+</html>
