@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#38bdf8">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Formula Hub v3.0 - Solver Edition</title>
+    <title>EngHub v3.1 - Mobile Friendly</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#38bdf8">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+    
     <style>
         :root {
             --bg-dark: #0f172a;
@@ -18,7 +21,6 @@
             --text-main: #f8fafc;
             --text-dim: #94a3b8;
             --border: #475569;
-            --solver-glow: rgba(56, 189, 248, 0.4);
         }
 
         * { box-sizing: border-box; }
@@ -29,18 +31,20 @@
             color: var(--text-main);
             display: flex;
             height: 100vh;
-            overflow: hidden;
+            flex-direction: row; /* Padrão Desktop */
         }
 
+        /* Sidebar Responsiva */
         #sidebar {
             width: 320px;
             background: var(--panel-bg);
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
+            flex-shrink: 0;
         }
 
-        .search-container { padding: 20px; border-bottom: 1px solid var(--border); }
+        .search-container { padding: 15px; border-bottom: 1px solid var(--border); }
         #search {
             width: 100%;
             background: var(--bg-dark);
@@ -52,97 +56,79 @@
         }
 
         #formula-list { overflow-y: auto; flex: 1; }
-        .formula-item {
-            padding: 15px 20px;
-            cursor: pointer;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        .formula-item:hover { background: var(--sidebar-bg); }
+        .formula-item { padding: 12px 15px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .formula-item.active { border-left: 4px solid var(--accent); background: var(--sidebar-bg); }
-        .formula-item .cat { font-size: 10px; text-transform: uppercase; color: var(--accent); }
-        .formula-item .tit { display: block; font-weight: 600; margin-top: 4px; }
+        .formula-item .cat { font-size: 9px; text-transform: uppercase; color: var(--accent); }
+        .formula-item .tit { display: block; font-weight: 600; font-size: 14px; }
 
-        #main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
-        .header { padding: 30px; border-bottom: 1px solid var(--border); }
+        #main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg-dark); }
+        .header { padding: 20px; border-bottom: 1px solid var(--border); }
         .content-grid { 
             display: grid; 
-            grid-template-columns: 420px 1fr; 
-            gap: 25px; 
-            padding: 30px;
-            flex: 1;
+            grid-template-columns: 400px 1fr; 
+            gap: 20px; 
+            padding: 20px;
         }
 
-        .panel { background: var(--panel-bg); border-radius: 12px; border: 1px solid var(--border); padding: 25px; }
+        .panel { background: var(--panel-bg); border-radius: 12px; border: 1px solid var(--border); padding: 20px; height: fit-content; }
         
-        /* Inputs & Solver UI */
-        .input-row { margin-bottom: 20px; position: relative; }
-        label { display: block; font-size: 11px; color: var(--text-dim); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .input-group { display: flex; align-items: center; background: var(--bg-dark); border-radius: 6px; border: 1px solid var(--border); transition: 0.3s; }
-        .input-group:focus-within { border-color: var(--accent); box-shadow: 0 0 10px var(--solver-glow); }
-        
-        .sigla-box { padding: 10px; font-weight: bold; color: var(--accent); border-right: 1px solid var(--border); min-width: 45px; text-align: center; }
+        /* Inputs e Solver */
+        .input-row { margin-bottom: 15px; }
+        label { display: block; font-size: 10px; color: var(--text-dim); margin-bottom: 5px; text-transform: uppercase; }
+        .input-group { display: flex; align-items: center; background: var(--bg-dark); border-radius: 6px; border: 1px solid var(--border); }
+        .sigla-box { padding: 8px; font-weight: bold; color: var(--accent); border-right: 1px solid var(--border); min-width: 40px; text-align: center; }
         input { background: transparent; border: none; color: white; padding: 10px; width: 100%; font-size: 16px; outline: none; }
-        .unit { padding: 10px; color: var(--text-dim); font-size: 12px; border-left: 1px solid var(--border); }
-        
-        .btn-solver {
-            background: transparent;
-            border: none;
-            color: var(--text-dim);
-            cursor: pointer;
-            padding: 5px 10px;
-            font-size: 18px;
-            transition: 0.2s;
-        }
-        .btn-solver:hover { color: var(--accent); transform: scale(1.2); }
+        .unit { padding: 8px; color: var(--text-dim); font-size: 11px; border-left: 1px solid var(--border); }
+        .btn-solver { background: transparent; border: none; cursor: pointer; padding: 5px 10px; font-size: 18px; }
 
-        .result-box { 
-            margin-top: 20px; 
-            padding: 20px; 
-            background: rgba(56, 189, 248, 0.05); 
-            border: 2px solid var(--accent); 
-            border-radius: 8px; 
-            text-align: center;
-        }
-        .result-val { font-size: 36px; font-weight: bold; color: var(--accent); display: block; }
+        .result-box { margin-top: 15px; padding: 15px; background: rgba(56, 189, 248, 0.1); border: 2px solid var(--accent); border-radius: 8px; text-align: center; }
+        .result-val { font-size: 28px; font-weight: bold; color: var(--accent); word-break: break-all; }
         
-        #math-display { font-size: 22px; margin: 15px 0; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px; border: 1px dashed var(--border); }
-        #chart-container { height: 450px; }
+        #math-display { font-size: 18px; margin: 10px 0; overflow-x: auto; padding-bottom: 10px; }
+        #chart-container { height: 350px; width: 100%; }
 
-        /* Estilo da Grade do Gráfico (Chart.js) */
-        canvas { filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.1)); }
+        /* --- MEDIA QUERIES PARA CELULAR --- */
+        @media (max-width: 850px) {
+            body { flex-direction: column; overflow-y: auto; height: auto; }
+            #sidebar { width: 100%; height: 300px; border-right: none; border-bottom: 1px solid var(--border); }
+            .content-grid { grid-template-columns: 1fr; padding: 15px; }
+            .header h1 { font-size: 20px; }
+            #chart-container { height: 250px; }
+            .panel { padding: 15px; }
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--border); }
     </style>
 </head>
 <body>
 
     <aside id="sidebar">
         <div class="search-container">
-            <input type="text" id="search" placeholder="🔍 Buscar fórmula técnica...">
+            <input type="text" id="search" placeholder="🔍 Buscar fórmula...">
         </div>
         <div id="formula-list"></div>
     </aside>
 
     <main id="main">
         <div class="header">
-            <h1 id="view-titulo">Selecione uma disciplina</h1>
+            <h1 id="view-titulo" style="margin:0;">Hub de Engenharia</h1>
             <div id="math-display"></div>
-            <p id="view-resumo" style="color: var(--text-dim); font-size: 14px; max-width: 800px;"></p>
+            <p id="view-resumo" style="color: var(--text-dim); font-size: 13px; margin: 10px 0 0 0;"></p>
         </div>
 
         <div class="content-grid">
             <section class="panel">
-                <h3 style="margin-top:0; font-size: 14px; color: var(--accent);">CONFIGURAÇÃO DE PARÂMETROS</h3>
+                <h3 style="margin-top:0; font-size: 12px; color: var(--accent);">PARÂMETROS</h3>
                 <div id="inputs-area"></div>
                 <div class="result-box">
-                    <label>RESULTADO CALCULADO</label>
+                    <label>RESULTADO</label>
                     <span id="res-val" class="result-val">---</span>
                 </div>
-                <p style="font-size: 10px; color: var(--text-dim); margin-top: 15px; text-align: center;">
-                    Dica: Use 🎯 para inverter a variável e encontrar o valor necessário.
-                </p>
             </section>
 
             <section class="panel">
-                <h3 id="chart-title" style="margin-top:0; font-size: 14px; color: var(--accent); text-align: center;">ANÁLISE DE SENSIBILIDADE</h3>
+                <h3 id="chart-title" style="margin-top:0; font-size: 12px; color: var(--accent); text-align: center;">GRÁFICO</h3>
                 <div id="chart-container">
                     <canvas id="mainChart"></canvas>
                 </div>
@@ -151,6 +137,13 @@
     </main>
 
     <script>
+        // O código JavaScript (init, calculate, selectFormula, openSolver, updateChart) 
+        // deve ser o mesmo da versão v3.0 que te mandei antes.
+        // Apenas certifique-se de incluí-lo aqui.
+        
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
         let allFormulas = [];
         let currentChart = null;
         let selectedFormulaId = null;
